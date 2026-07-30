@@ -335,6 +335,40 @@ class FeatureContext extends RawMinkContext {
   }
 
   /**
+   * Clicks a link in the element with selector containing a text.
+   *
+   * ACCESSIBILITY ISSUE: Using this step means your test is exposing an
+   * accessibility issue in your implementation. Links should be uniquely
+   * distinguishable on pages for assistive technology. Achieve this by using
+   * a unique link text (e.g. `Remove <sr-only>[subject]</sr-only>` instead of
+   * "Remove") or by using the `aria-labelledby` attribute. If your
+   * implementation is accessible, it should be possible to replace this step
+   * with "I click :link".
+   *
+   * @When I click :linkText link in the :selector element containing :text !ACCESSIBILITY ISSUE!
+   */
+  public function iClickTheLinkWithTextInSelector(string $linkText, string $selector, string $text) : void {
+    $elements = $this->getSession()
+      ->getPage()
+      ->findAll('css', $selector);
+    if (empty($elements)) {
+      throw new \InvalidArgumentException(sprintf('No elements found matching "%s"', $selector));
+    }
+    foreach ($elements as $element) {
+      if (!$element->has('xpath', ".//*[normalize-space(text())='" . addslashes($text) . "']")) {
+        continue;
+      }
+      $link = $element->findLink($linkText);
+      if ($link === NULL) {
+        throw new \InvalidArgumentException(sprintf('Cannot find the link with text: "%s" in the "%s" element."', $linkText, $selector));
+      }
+      $link->click();
+      return;
+    }
+    throw new \InvalidArgumentException(sprintf('Could not find element with text "%s"', $text));
+  }
+
+  /**
    * Clicks the xth link.
    *
    * ACCESSIBILITY ISSUE: Using this step means your test is exposing an
