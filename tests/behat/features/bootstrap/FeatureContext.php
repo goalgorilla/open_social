@@ -345,6 +345,13 @@ class FeatureContext extends RawMinkContext {
    * implementation is accessible, it should be possible to replace this step
    * with "I click :link".
    *
+   * @param string $linkText
+   *   The link text to click.
+   * @param string $selector
+   *   CSS selector for candidate elements.
+   * @param string $text
+   *   Text that must appear inside the matching element.
+   *
    * @When I click :linkText link in the :selector element containing :text !ACCESSIBILITY ISSUE!
    */
   public function iClickTheLinkWithTextInSelector(string $linkText, string $selector, string $text) : void {
@@ -354,8 +361,9 @@ class FeatureContext extends RawMinkContext {
     if (empty($elements)) {
       throw new \InvalidArgumentException(sprintf('No elements found matching "%s"', $selector));
     }
+    $text_literal = (new Escaper())->escapeLiteral($text);
     foreach ($elements as $element) {
-      if (!$element->has('xpath', ".//*[normalize-space(text())='" . addslashes($text) . "']")) {
+      if (!$element->has('xpath', './/*[normalize-space(text())=' . $text_literal . ']')) {
         continue;
       }
       $link = $element->findLink($linkText);
