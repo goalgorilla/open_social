@@ -91,7 +91,6 @@ class SocialProfilePreviewHelper implements SocialProfilePreviewHelperInterface 
       ])->getInternalPath();
       $attributes['data-preview-url'] = $preview_url;
       $attributes['data-preview-id'] = $profile->get('profile_id')->value;
-      $attributes['aria-label'] = t('Open preview popup');
 
       if ($is_object || $return_as_object) {
         $attributes = new Attribute($attributes);

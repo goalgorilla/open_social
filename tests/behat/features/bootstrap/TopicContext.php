@@ -390,6 +390,68 @@ class TopicContext extends RawMinkContext {
   }
 
   /**
+   * Store a raw description on a topic, bypassing the editor.
+   *
+   * "{profile:<username>}" is replaced by the profile ID of that user.
+   *
+   * @Given the description of topic :title is stored as :value
+   */
+  public function storeTopicDescription(string $title, string $value) : void {
+    $topic_id = $this->getTopicIdFromTitle($title);
+    if ($topic_id === NULL) {
+      throw new \RuntimeException("Topic with title '$title' does not exist. Did you create it in the test?");
+    }
+
+    $topic = Node::load($topic_id);
+    $topic->get('body')->value = $this->replaceProfilePlaceholders($value);
+    $topic->save();
+  }
+
+  /**
+   * Assert the raw description stored in the database for a topic.
+   *
+   * "{profile:<username>}" is replaced by the profile ID of that user.
+   *
+   * @Then the description of topic :title should be stored as :value
+   */
+  public function assertStoredTopicDescription(string $title, string $value) : void {
+    $topic_id = $this->getTopicIdFromTitle($title);
+    if ($topic_id === NULL) {
+      throw new \RuntimeException("Topic with title '$title' does not exist. Did you create it in the test?");
+    }
+
+    $actual = \Drupal::entityTypeManager()->getStorage('node')->loadUnchanged($topic_id)->get('body')->value;
+    $expected = $this->replaceProfilePlaceholders($value);
+    if ($actual !== $expected) {
+      throw new \RuntimeException("The stored description of topic '$title' is '$actual', expected '$expected'.");
+    }
+  }
+
+  /**
+   * Replace "{profile:<username>}" placeholders with profile IDs.
+   *
+   * @param string $value
+   *   The text containing the placeholders.
+   *
+   * @return string
+   *   The text with every placeholder replaced.
+   */
+  private function replaceProfilePlaceholders(string $value) : string {
+    return preg_replace_callback('/\{profile:([^}]+)\}/', function (array $matches) : string {
+      $account = user_load_by_name($matches[1]);
+      if ($account === FALSE) {
+        throw new \RuntimeException("User '{$matches[1]}' does not exist.");
+      }
+      $profile = \Drupal::entityTypeManager()->getStorage('profile')->loadByUser($account, 'profile');
+      if ($profile === NULL) {
+        throw new \RuntimeException("User '{$matches[1]}' has no profile.");
+      }
+
+      return (string) $profile->id();
+    }, $value);
+  }
+
+  /**
    * Get the topic from a topic title.
    *
    * @param string $topic_title

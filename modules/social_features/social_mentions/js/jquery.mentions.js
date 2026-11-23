@@ -416,7 +416,7 @@
         piece = value.substring(cursor, mention.pos);
         hlContent.push(escapeHtml(piece));
         hdContent.push(piece);
-        hlContent.push("<strong>" + mention.name + "</strong>");
+        hlContent.push("<strong>" + escapeHtml(mention.name) + "</strong>");
         hdContent.push(this._markupMention(mention));
         cursor = mention.pos + mention.name.length;
       }

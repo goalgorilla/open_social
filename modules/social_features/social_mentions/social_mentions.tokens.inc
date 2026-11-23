@@ -6,6 +6,7 @@
  */
 
 use Drupal\comment\CommentInterface;
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\ContentEntityBase;
 use Drupal\Core\Render\BubbleableMetadata;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
@@ -14,6 +15,8 @@ use Drupal\message\Entity\Message;
 use Drupal\user\Entity\User;
 use Drupal\Core\Render\Markup;
 use Drupal\social_post\Entity\Post;
+use Drupal\social_profile\Service\SocialProfileMarkupHelper;
+use Drupal\social_profile\Service\SocialProfilePreviewHelper;
 
 /**
  * Implements hook_token_info().
@@ -70,6 +73,16 @@ function social_mentions_tokens($type, $tokens, array $data, array $options, Bub
           }
           if (empty($user_name)) {
             $user_name = $profile->getOwner()->getAccountName();
+          }
+
+          // Show the profile preview on hover, as on avatars and usernames.
+          $preview = [];
+          $bubbleable_metadata->addCacheableDependency($profile->access('view', NULL, TRUE));
+          \Drupal::service(SocialProfilePreviewHelper::class)
+            ->alter($profile, $preview, 'temp_attributes');
+          if (isset($preview['temp_attributes'])) {
+            $user_name = Markup::create('<span' . SocialProfileMarkupHelper::generateProfileLinkTagProperties($preview) . '>' . Html::escape($user_name) . '</span>');
+            $bubbleable_metadata->addAttachments($preview['#attached']);
           }
 
           $replacements[$original] = $user_name;

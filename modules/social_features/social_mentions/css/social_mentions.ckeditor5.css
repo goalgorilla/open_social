@@ -1,0 +1,46 @@
+/**
+ * @file
+ * CKEditor 5 mention list, styled like the plain-textarea suggestion list.
+ *
+ * The values copy socialbase's autocomplete.scss ($gray, $gray-lighter,
+ * z-depth-4). Its rules cannot apply here: they are scoped to the jQuery UI
+ * list (.ui-autocomplete .ui-menu-item), while CKEditor owns this list's
+ * ul and li. Kept in the module so it works with any theme.
+ */
+
+.ck.ck-balloon-panel.ck-mention-balloon {
+  border-color: #c5c5c5;
+  border-radius: 0;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.16), 0 6px 12px rgba(0, 0, 0, 0.32);
+}
+
+.ck.ck-mentions {
+  --ck-color-list-button-on-background: #e6e6e6;
+  --ck-color-list-button-on-background-focus: #e6e6e6;
+  --ck-color-list-button-on-text: #555;
+  --ck-color-list-button-hover-background: #e6e6e6;
+  min-width: 250px;
+  max-height: 305px;
+}
+
+.ck.ck-mentions > .ck-list__item > .mention__item.ck-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 0;
+  color: #555;
+  font-size: 0.875rem;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.ck.ck-mentions .mention__avatar {
+  flex: 0 0 24px;
+  max-width: 24px;
+  margin-right: 10px;
+}
+
+.ck.ck-mentions .mention__avatar img {
+  border-radius: 50%;
+}

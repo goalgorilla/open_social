@@ -1,0 +1,16 @@
+social_mentions_mention:
+  ckeditor5:
+    plugins:
+      - mention.Mention
+      - socialMention.SocialMention
+  drupal:
+    label: Mentions
+    library: social_mentions/ckeditor5.mention
+    class: \Drupal\social_mentions\Plugin\CKEditor5Plugin\Mention
+    elements: false
+    # The filter condition goes first: the requiresConfiguration case returns
+    # immediately, so a condition after it would never be evaluated.
+    conditions:
+      filter: filter_mentions
+      requiresConfiguration:
+        enabled: true

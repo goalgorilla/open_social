@@ -2,6 +2,7 @@
 
 namespace Drupal\social_mentions\Controller;
 
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Database\Connection;
@@ -114,7 +115,7 @@ class AutocompleteController extends ControllerBase {
         'uid' => $account->id(),
         'username' => $account->getAccountName(),
         'value' => $account->getAccountName(),
-        'html_item' => '<div>' . $account->getAccountName() . '</div>',
+        'html_item' => '<div>' . Html::escape($account->getAccountName()) . '</div>',
         'profile_id' => '',
       ];
 

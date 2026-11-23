@@ -135,7 +135,17 @@
         $socialMentionsOnce.each(function (i, element) {
           $.each($(".form-textarea", element), function (i, textarea) {
             if (typeof CKEDITOR.instances[$(textarea).attr('id')] === 'undefined') {
-              initMentions(textarea, context, settings);
+              // A CKEditor 5 format with the mentions plugin enabled handles
+              // mentions itself. The marker holds the selected format ID.
+              // @todo PROD-37072: the Reply handler below still expects
+              // mentionsInput on this textarea.
+              var marker = document.querySelector('[data-editor-for="' + textarea.id + '"]');
+              var formats = settings.editor && settings.editor.formats;
+              var format = marker && formats && formats[marker.value];
+              var editorConfig = format && format.editorSettings && format.editorSettings.config;
+              if (!(editorConfig && editorConfig.socialMention)) {
+                initMentions(textarea, context, settings);
+              }
             }
             else {
               initCKEditorMentions(textarea, context, settings);
