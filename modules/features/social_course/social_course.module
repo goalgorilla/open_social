@@ -385,6 +385,7 @@ function template_preprocess_course_material_pager(array &$variables): void {
  * Implements hook_social_user_account_header_create_links().
  */
 function social_course_social_user_account_header_create_links(array $context): array {
+  $url = Url::fromRoute('social_course.course_add');
 
   return [
     'add_course' => [
@@ -393,9 +394,12 @@ function social_course_social_user_account_header_create_links(array $context): 
         'title' => t('Create New Course'),
       ],
       '#title' => t('New Course'),
+      '#url' => $url,
+      '#options' => $url->getOptions(),
+      '#access' => $url->access(NULL, TRUE),
       // Put this after 'Create Topic'.
       '#weight' => 250,
-    ] + Url::fromRoute('social_course.course_add')->toRenderArray(),
+    ],
   ];
 }
 
@@ -408,6 +412,10 @@ function social_course_social_user_account_header_account_links(array $context):
     return [];
   }
 
+  $url = Url::fromRoute('view.courses_user.page', [
+    'user' => $context['user']->id(),
+  ]);
+
   return [
     'my_courses' => [
       '#type' => 'link',
@@ -415,11 +423,12 @@ function social_course_social_user_account_header_account_links(array $context):
         'title' => t('View my courses'),
       ],
       '#title' => t('My courses'),
+      '#url' => $url,
+      '#options' => $url->getOptions(),
+      '#access' => $url->access(NULL, TRUE),
       // Put this after "My Topics".
       '#weight' => 750,
-    ] + Url::fromRoute('view.courses_user.page', [
-      'user' => $context['user']->id(),
-    ])->toRenderArray(),
+    ],
   ];
 }
 
