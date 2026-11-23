@@ -7,13 +7,20 @@
 
 use Drupal\Component\Plugin\Exception\InvalidPluginDefinitionException;
 use Drupal\Component\Plugin\Exception\PluginNotFoundException;
+use Drupal\Core\Config\FileStorage;
 use Drupal\Core\Entity\EntityStorageException;
+use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\search_api\SearchApiException;
 
 /**
  * Implements hook_install().
  */
-function social_node_install(): void {
+function social_node_install(bool $is_syncing = FALSE): void {
+  // A configuration import brings its own copy of the body field storage.
+  if (!$is_syncing) {
+    _social_node_ensure_body_field_storage();
+  }
+
   // Set the view mode to use when shown in activities.
   activity_creator_set_entity_view_mode('node', 'activity');
   // Grant CM+ to bypass node access check.
@@ -33,6 +40,36 @@ function social_node_install(): void {
   if (function_exists('social_search_resave_data_source_search_indexes')) {
     social_search_resave_data_source_search_indexes(['node']);
   }
+}
+
+/**
+ * Creates the node body field storage when nothing else provided it.
+ *
+ * From Drupal 11.3 the node module no longer ships the body field storage, so
+ * Social Node provides it for the content type modules that depend on it.
+ *
+ * The storage lives in config/optional, not config/install, because the node
+ * module on Drupal 10 still creates it first, and a duplicate in config/install
+ * would make the module fail to install. Optional config alone is not enough
+ * either: during a site install it is only created after all modules are
+ * installed, which is too late for the body fields that modules such as Event
+ * and Topic ship in their config/install. So it is created here, right after
+ * Social Node is installed and before the modules that depend on it.
+ *
+ * @see https://www.drupal.org/node/3540814
+ */
+function _social_node_ensure_body_field_storage(): void {
+  if (FieldStorageConfig::loadByName('node', 'body') !== NULL) {
+    return;
+  }
+
+  $path = \Drupal::service('extension.list.module')->getPath('social_node') . '/config/optional';
+  $data = (new FileStorage($path))->read('field.storage.node.body');
+  if ($data === FALSE) {
+    throw new \RuntimeException('Social Node could not read its field.storage.node.body configuration.');
+  }
+
+  FieldStorageConfig::create($data)->save();
 }
 
 /**
