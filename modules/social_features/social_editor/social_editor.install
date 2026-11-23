@@ -6,6 +6,50 @@
  */
 
 /**
+ * Implements hook_requirements().
+ */
+function social_editor_requirements(string $phase): array {
+  // Only on the status report: during updates this would also list formats
+  // that update hooks in the same run are about to convert.
+  if ($phase !== 'runtime') {
+    return [];
+  }
+
+  $config_factory = \Drupal::configFactory();
+  $formats = [];
+  foreach ($config_factory->listAll('editor.editor.') as $name) {
+    $editor = $config_factory->get($name);
+    if ($editor->get('editor') !== 'ckeditor') {
+      continue;
+    }
+    $format_id = $editor->get('format');
+    $label = $config_factory->get('filter.format.' . $format_id)->get('name');
+    $formats[] = $label ? "$label ($format_id)" : $format_id;
+  }
+
+  if ($formats === []) {
+    return [
+      'social_editor_ckeditor4' => [
+        'title' => t('CKEditor 4 text formats'),
+        'value' => t('None'),
+        'severity' => REQUIREMENT_OK,
+      ],
+    ];
+  }
+
+  return [
+    'social_editor_ckeditor4' => [
+      'title' => t('CKEditor 4 text formats'),
+      'value' => t('@count text format(s) still use CKEditor 4', ['@count' => count($formats)]),
+      'description' => t('Drupal 11 can not run CKEditor 4, so a database update uninstalls the CKEditor 4 module. That update stops as long as these text formats still use it: %formats. Text formats provided by Open Social are moved to CKEditor 5 by an update. Text formats your site added itself need to be switched to CKEditor 5 at /admin/config/content/formats, after which the database updates can be run again.', [
+        '%formats' => implode(', ', $formats),
+      ]),
+      'severity' => REQUIREMENT_WARNING,
+    ],
+  ];
+}
+
+/**
  * Implements hook_update_last_removed().
  */
 function social_editor_update_last_removed() : int {

@@ -16,6 +16,23 @@
     };
   }
 
+  // Checks if a textarea uses a text editor other than CKEditor 4. The
+  // plain-textarea mentions move the field name to a hidden input that is only
+  // updated on input events, which an editor such as CKEditor 5 never fires on
+  // the textarea, so any change made in the editor would be lost on submit.
+  // The editor's own attribute is only set once it attaches, so the text
+  // format of the field is checked as well.
+  var usesTextEditor = function (textarea, settings) {
+    if (textarea.hasAttribute('data-ckeditor5-id')) {
+      return true;
+    }
+
+    var formatSelector = textarea.id ? document.querySelector('[data-editor-for="' + CSS.escape(textarea.id) + '"]') : null;
+    var format = formatSelector ? formatSelector.value : null;
+
+    return !!(format && settings.editor && settings.editor.formats && settings.editor.formats[format]);
+  };
+
   // Render Mention Item.
   var renderMentionItem = function (ul, item) {
     var $li = $("<li />"),
@@ -134,21 +151,14 @@
         const $socialMentionsOnce = $(once('socialMentions', formIds));
         $socialMentionsOnce.each(function (i, element) {
           $.each($(".form-textarea", element), function (i, textarea) {
-            if (typeof CKEDITOR.instances[$(textarea).attr('id')] === 'undefined') {
-              // A CKEditor 5 format with the mentions plugin enabled handles
-              // mentions itself. The marker holds the selected format ID.
-              // @todo PROD-37072: the Reply handler below still expects
-              // mentionsInput on this textarea.
-              var marker = document.querySelector('[data-editor-for="' + textarea.id + '"]');
-              var formats = settings.editor && settings.editor.formats;
-              var format = marker && formats && formats[marker.value];
-              var editorConfig = format && format.editorSettings && format.editorSettings.config;
-              if (!(editorConfig && editorConfig.socialMention)) {
-                initMentions(textarea, context, settings);
-              }
-            }
-            else {
+            if (typeof CKEDITOR.instances[$(textarea).attr('id')] !== 'undefined') {
               initCKEditorMentions(textarea, context, settings);
+            }
+            // A CKEditor 5 field handles mentions through its own plugin.
+            // @todo PROD-37072: the Reply handler below still expects
+            // mentionsInput on this textarea.
+            else if (!usesTextEditor(textarea, settings)) {
+              initMentions(textarea, context, settings);
             }
           });
         });
