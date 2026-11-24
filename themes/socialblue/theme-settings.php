@@ -95,8 +95,8 @@ function socialblue_form_system_theme_settings_alter(&$form, FormStateInterface 
         '#default_value' => $config->get('email_logo'),
         '#upload_location' => 'public://',
         '#upload_validators' => [
-          'file_validate_is_image' => [],
-          'file_validate_extensions' => ['gif png jpg jpeg'],
+          'FileIsImage' => [],
+          'FileExtension' => ['extensions' => 'gif png jpg jpeg'],
         ],
       ];
       // Ensure we save the file permanently.

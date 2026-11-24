@@ -122,7 +122,7 @@ class SocialFooterPoweredByBlock extends SystemPoweredByBlock implements Contain
       '#title' => $this->t('Logo'),
       '#upload_location' => $default_scheme . '://',
       '#upload_validators' => [
-        'file_validate_is_image' => [],
+        'FileIsImage' => [],
       ],
       '#default_value' => $config['logo'] ? [$config['logo']] : NULL,
     ];

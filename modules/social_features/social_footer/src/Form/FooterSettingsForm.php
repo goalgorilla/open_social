@@ -83,7 +83,7 @@ class FooterSettingsForm extends FormBase {
       '#title' => $this->t('Logo'),
       '#upload_location' => $default_scheme . '://',
       '#upload_validators' => [
-        'file_validate_is_image' => [],
+        'FileIsImage' => [],
       ],
       '#default_value' => [$settings['logo']] ?? NULL,
     ];

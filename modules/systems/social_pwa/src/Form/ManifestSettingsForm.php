@@ -135,8 +135,11 @@ class ManifestSettingsForm extends ConfigFormBase {
       '#required' => TRUE,
       '#upload_location' => \Drupal::config('system.file')->get('default_scheme') . '://images/touch/',
       '#upload_validators' => [
-        'file_validate_extensions' => ['png'],
-        'file_validate_image_resolution' => ['512x512', '512x512'],
+        'FileExtension' => ['extensions' => 'png'],
+        'FileImageDimensions' => [
+          'maxDimensions' => '512x512',
+          'minDimensions' => '512x512',
+        ],
       ],
     ];
     $form['social_pwa_manifest_settings']['background_color'] = [
