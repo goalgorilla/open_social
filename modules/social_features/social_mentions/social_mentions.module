@@ -9,7 +9,6 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\comment\CommentInterface;
 use Drupal\Core\Url;
 use Drupal\Component\Serialization\Json;
-use Drupal\Core\Asset\AttachedAssetsInterface;
 use Drupal\comment\Plugin\Field\FieldType\CommentItemInterface;
 use Drupal\mentions\Plugin\Filter\MentionsFilter;
 use Drupal\social_post\Entity\Post;
@@ -231,15 +230,4 @@ function social_mentions_form_mentions_settings_form_submit(array $form, FormSta
   $config = \Drupal::configFactory()->getEditable('mentions.settings');
   $config->set('suggestions_format', $form_state->getValue('suggestions_format'));
   $config->save();
-}
-
-/**
- * Implements hook_js_alter().
- */
-function social_mentions_js_alter(array &$javascript, AttachedAssetsInterface $assets): void {
-  $path = \Drupal::service('extension.list.module')->getPath('social_mentions') . '/js/social_mentions.js';
-
-  if (isset($javascript[$path]) && isset($javascript['core/assets/vendor/ckeditor/ckeditor.js'])) {
-    $javascript[$path]['weight'] += $javascript['core/assets/vendor/ckeditor/ckeditor.js']['weight'];
-  }
 }
