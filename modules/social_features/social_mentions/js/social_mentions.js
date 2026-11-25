@@ -33,6 +33,12 @@
     return !!(format && settings.editor && settings.editor.formats && settings.editor.formats[format]);
   };
 
+  // Gets the CKEditor 5 instance of a textarea, if it has one.
+  var getCkeditor5 = function (textarea) {
+    var id = textarea ? textarea.getAttribute('data-ckeditor5-id') : null;
+    return id && Drupal.CKEditor5Instances ? Drupal.CKEditor5Instances.get(id) : null;
+  };
+
   // Render Mention Item.
   var renderMentionItem = function (ul, item) {
     var $li = $("<li />"),
@@ -155,8 +161,6 @@
               initCKEditorMentions(textarea, context, settings);
             }
             // A CKEditor 5 field handles mentions through its own plugin.
-            // @todo PROD-37072: the Reply handler below still expects
-            // mentionsInput on this textarea.
             else if (!usesTextEditor(textarea, settings)) {
               initMentions(textarea, context, settings);
             }
@@ -210,9 +214,41 @@
             });
 
             var author = $(this).data("author");
+            var editor5 = getCkeditor5($textarea[0]);
 
             if (author) {
-              if (!editor) {
+              if (editor5) {
+                // Insert the author as a mention through the CKEditor 5
+                // mentions plugin, so it is stored as the usual token.
+                var token = markupMentionItem({ name: author.username, profile_id: author.profile_id }, settings);
+                editor5.setData('');
+                editor5.execute('mention', {
+                  marker: '@',
+                  mention: {
+                    id: '@' + token
+                  },
+                  text: author.value,
+                  range: editor5.model.document.selection.getFirstRange()
+                });
+                editor5.model.change(function (writer) {
+                  writer.setSelection(editor5.model.document.getRoot(), 'end');
+                });
+                editor5.editing.view.focus();
+
+                // Like CKEditor 4 did, the comment is no longer a reply once
+                // the mention is removed.
+                form.socialMentionsReplyToken = token;
+                if (form.socialMentionsReplyWatched !== editor5) {
+                  form.socialMentionsReplyWatched = editor5;
+                  editor5.model.document.on('change:data', function () {
+                    if (form.socialMentionsReplyToken && editor5.getData().indexOf(Drupal.checkPlain(form.socialMentionsReplyToken)) === -1) {
+                      form.socialMentionsReplyToken = null;
+                      $(".parent-comment", form).val("");
+                    }
+                  });
+                }
+              }
+              else if (!editor) {
                 $textarea.val(author.value + ' ');
 
                 mentionsInput.mentions.length = 0;
