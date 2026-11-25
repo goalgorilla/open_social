@@ -1,12 +1,20 @@
 /**
  * @file
- * CKEditor 5 mention list, styled like the plain-textarea suggestion list.
+ * CKEditor 5 mentions and their list, styled like the plain-textarea ones.
  *
  * The values copy socialbase's autocomplete.scss ($gray, $gray-lighter,
  * z-depth-4). Its rules cannot apply here: they are scoped to the jQuery UI
  * list (.ui-autocomplete .ui-menu-item), while CKEditor owns this list's
  * ul and li. Kept in the module so it works with any theme.
  */
+
+/* Mentions in the text: grey background like the textarea highlighter, text
+   in the editor's own colour instead of CKEditor's #990030. currentColor,
+   not inherit: inherit would take :root's #990030 variable. */
+.ck.ck-content {
+  --ck-content-color-mention-background: #e6e6e6;
+  --ck-content-color-mention-text: currentColor;
+}
 
 .ck.ck-balloon-panel.ck-mention-balloon {
   border-color: #c5c5c5;
