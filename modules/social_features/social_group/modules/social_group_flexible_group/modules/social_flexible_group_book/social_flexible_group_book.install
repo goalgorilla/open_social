@@ -166,3 +166,41 @@ function social_flexible_group_book_update_13005(): void {
     $role->grantPermissions(['view unpublished group_node:book entity'])->save();
   }
 }
+
+/**
+ * Grant the default book permissions to flexible group members and managers.
+ *
+ * Platforms that enabled this module before Open Social 11.5.0 never received
+ * the member and group manager book permissions, because they are only
+ * granted on install. Members on those platforms cannot create book pages in
+ * their groups and group managers cannot manage book pages by others.
+ */
+function social_flexible_group_book_update_26000(): void {
+  $own_permissions = [
+    'create group_node:book entity',
+    'create group_node:book relationship',
+    'delete own group_node:book entity',
+    'delete own group_node:book relationship',
+    'update own group_node:book entity',
+    'update own group_node:book relationship',
+  ];
+  $group_permissions = [
+    'flexible_group-member' => $own_permissions,
+    'flexible_group-group_manager' => [
+      ...$own_permissions,
+      'delete any group_node:book entity',
+      'delete any group_node:book relationship',
+      'update any group_node:book entity',
+      'update any group_node:book relationship',
+    ],
+  ];
+
+  /** @var \Drupal\group\Entity\GroupRoleInterface[] $roles */
+  $roles = \Drupal::entityTypeManager()
+    ->getStorage('group_role')
+    ->loadMultiple(array_keys($group_permissions));
+
+  foreach ($roles as $role_id => $role) {
+    $role->grantPermissions($group_permissions[$role_id])->save();
+  }
+}
