@@ -576,11 +576,21 @@ final class EventOnline implements ContainerInjectionInterface {
       // Disable refocusing on blur to prevent form field value loss if
       // a user submits the form immediately.
       'disable-refocus' => TRUE,
+      // The response arrives while the user is typing in the next field.
+      // Refocusing that field puts the cursor of a native date or time input
+      // back on its first part, so the next typed characters overwrite what
+      // the user already typed.
+      'refocus-blur' => FALSE,
     ];
 
     // Add ajax callback to update the scheduler on event dates changing.
-    $form['field_event_date']['widget'][0]['value']['#ajax'] = $dates_ajax;
-    $form['field_event_date_end']['widget'][0]['value']['#ajax'] = $dates_ajax;
+    foreach (['field_event_date', 'field_event_date_end'] as $field_name) {
+      $form[$field_name]['widget'][0]['value']['#ajax'] = $dates_ajax;
+      // Keep the date and time inputs usable while the scheduler refreshes.
+      // @see social_event/assets/js/event-dates-ajax.js
+      $form[$field_name]['widget'][0]['value']['#attributes']['data-ajax-keep-enabled'] = 'true';
+    }
+    $form['#attached']['library'][] = 'social_event/event_dates_ajax';
 
     $meeting_form =& $form['field_event_meeting']['widget']['meeting_form'];
     foreach (Element::children($meeting_form) as $name) {

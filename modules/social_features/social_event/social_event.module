@@ -1080,6 +1080,21 @@ function social_event_date_validate(&$element, FormStateInterface $form_state, &
     }
   }
   else {
+    // A partly filled in native date or time input submits an empty value.
+    // Say which part is missing instead of core's "Enter a date in the
+    // correct format", which does not help the user.
+    $date_missing = empty($input['date']) && !empty($input['time']);
+    $time_missing = !empty($input['date']) && empty($input['time']);
+    if ($date_missing || $time_missing) {
+      $parent = NestedArray::getValue($complete_form, array_slice($element['#array_parents'] ?? [], 0, -1));
+      $title = $element['#title'] ?? $parent['#title'] ?? '';
+      $form_state->setError($element, $time_missing
+        ? t('The %field time is missing or incomplete. Enter the hours, minutes and, if your clock uses it, AM or PM.', ['%field' => $title])
+        : t('The %field date is missing or incomplete. Enter the day, month and year.', ['%field' => $title])
+      );
+      return;
+    }
+
     if ($input['object'] instanceof DrupalDateTime) {
       $input['object'] = new DrupalDateTime($input['object']->format('Y-m-d H:i:s'), new DateTimeZone(date_default_timezone_get()));
     }
@@ -1100,7 +1115,9 @@ function social_event_field_widget_single_element_form_alter(&$element, FormStat
       SocialEventDateAllDay::class,
       'allDayCheckboxCallback',
     ];
-
+    // Ask for hours and minutes only. With seconds shown, a time typed
+    // without them is incomplete and the browser submits no time at all.
+    $element['value']['#date_increment'] = 60;
   }
 }
 
