@@ -684,11 +684,18 @@ function social_tagging_views_query_alter(ViewExecutable $view, QueryPluginBase 
     $new_condition['operator'] = 'IN';
     $field = $new_condition['field'];
 
+    // Several exposed filters can share one identifier, for example when a
+    // view's stored config still holds the filter of a tag category that was
+    // recreated under a new term ID. Each of them receives the same term, so
+    // counting conditions instead of distinct terms would require more
+    // distinct terms than were selected and no content would ever match.
+    $term_count = count(array_unique($values));
+
     // Make sure we only get results that has all the
     // required terms.
     $query->addHavingExpression(
       0,
-      "COUNT(DISTINCT($field)) = $count_conditions",
+      "COUNT(DISTINCT($field)) = $term_count",
       [],
     );
   }
