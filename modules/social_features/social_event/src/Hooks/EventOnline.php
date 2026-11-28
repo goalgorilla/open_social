@@ -586,9 +586,10 @@ final class EventOnline implements ContainerInjectionInterface {
     // Add ajax callback to update the scheduler on event dates changing.
     foreach (['field_event_date', 'field_event_date_end'] as $field_name) {
       $form[$field_name]['widget'][0]['value']['#ajax'] = $dates_ajax;
-      // Keep the date and time inputs usable while the scheduler refreshes.
+      // Keep the input usable while the scheduler refreshes, and refresh the
+      // scheduler one request at a time.
       // @see social_event/assets/js/event-dates-ajax.js
-      $form[$field_name]['widget'][0]['value']['#attributes']['data-ajax-keep-enabled'] = 'true';
+      $form[$field_name]['widget'][0]['value']['#attributes']['data-scheduler-refresh'] = 'true';
     }
     $form['#attached']['library'][] = 'social_event/event_dates_ajax';
 
@@ -596,7 +597,10 @@ final class EventOnline implements ContainerInjectionInterface {
     foreach (Element::children($meeting_form) as $name) {
       if (isset($meeting_form[$name]['entity_form']['max_attendees'])) {
         // Add ajax callback to update the scheduler on attendees changing.
-        $meeting_form[$name]['entity_form']['max_attendees']['widget'][0]['value']['#ajax'] = $dates_ajax;
+        $attendees =& $meeting_form[$name]['entity_form']['max_attendees']['widget'][0]['value'];
+        $attendees['#ajax'] = $dates_ajax;
+        $attendees['#attributes']['data-scheduler-refresh'] = 'true';
+        unset($attendees);
       }
     }
   }
