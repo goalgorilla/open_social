@@ -614,10 +614,11 @@ function social_user_user_format_name_alter(&$name, AccountInterface $account) {
   $suggested_names = &drupal_static(__FUNCTION__, []);
 
   if (!isset($suggested_names[$account->id()])) {
-    // We always add the username as fallback suggestion.
+    // We always add the username as fallback suggestion. The anonymous user
+    // has no username, so keep the name core gave it ("Anonymous").
     $suggestions = [
       'username' => [
-        'name' => $account->getAccountName(),
+        'name' => $account->getAccountName() ?: $name,
         'weight' => PHP_INT_MAX,
       ],
     ];
