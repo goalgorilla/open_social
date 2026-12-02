@@ -1521,6 +1521,9 @@ function social_event_render_tooltip($field_name, $data_title, $description) {
   $id = Html::getUniqueId('tooltip-' . $field_name);
   $build['toggle'] = [
     '#type' => 'link',
+    // Bootstrap's link pre-render puts the title into a placeholder next to
+    // the icon, and Drupal 11 refuses a NULL placeholder value.
+    '#title' => '',
     '#url' => Url::fromUserInput("#$id"),
     '#icon' => Bootstrap::glyphicon('question-sign'),
     '#attributes' => [
