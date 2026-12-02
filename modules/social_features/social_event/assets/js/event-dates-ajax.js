@@ -54,19 +54,27 @@
   };
 
   // Send the waiting refresh once nothing else runs on its form. This fires
-  // after the response's commands ran, and after a failed request too.
+  // after the response's commands ran, and after a failed request too. Send it
+  // straight away rather than later: jQuery still counts the finished request
+  // as running at this point, so code that waits for all AJAX to finish (the
+  // submit guard, tests) also waits for the waiting refresh.
   $(document).on('ajaxComplete', () => {
-    setTimeout(() => {
-      document.querySelectorAll('form').forEach((form) => {
-        const ajax = waiting.get(form);
-        if (!ajax || formIsBusy(form)) {
-          return;
-        }
-        waiting.delete(form);
-        if (document.body.contains(ajax.element)) {
-          ajax.eventResponse(ajax.element, $.Event('blur'));
-        }
-      });
+    document.querySelectorAll('form').forEach((form) => {
+      const ajax = waiting.get(form);
+      if (!ajax || formIsBusy(form)) {
+        return;
+      }
+      waiting.delete(form);
+      if (document.body.contains(ajax.element)) {
+        ajax.eventResponse(ajax.element, $.Event('blur'));
+      }
     });
+  });
+
+  // Once the form is really submitted, the request carries every value, so the
+  // waiting refresh is not needed. The submit guard stops the event before it
+  // gets here while it holds a submit back.
+  document.addEventListener('submit', (event) => {
+    waiting.delete(event.target);
   });
 })(jQuery, Drupal);
