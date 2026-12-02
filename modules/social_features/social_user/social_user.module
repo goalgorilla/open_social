@@ -615,7 +615,7 @@ function social_user_user_format_name_alter(&$name, AccountInterface $account) {
 
   if (!isset($suggested_names[$account->id()])) {
     // We always add the username as fallback suggestion. The anonymous user
-    // has no username, so keep the name core gave it ("Anonymous").
+    // has no username, so keep the name core gave it (user.settings:anonymous).
     $suggestions = [
       'username' => [
         'name' => $account->getAccountName() ?: $name,

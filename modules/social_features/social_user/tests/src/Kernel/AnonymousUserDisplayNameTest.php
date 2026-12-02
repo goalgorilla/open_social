@@ -44,11 +44,12 @@ class AnonymousUserDisplayNameTest extends KernelTestBase {
    * The anonymous user keeps the name from the user settings.
    */
   public function testAnonymousUserHasDisplayName(): void {
-    $this->config('user.settings')->set('anonymous', 'Anonymous')->save();
+    // Not core's default, to prove the name comes from the configuration.
+    $this->config('user.settings')->set('anonymous', 'Nameless visitor')->save();
     $anonymous = User::load(0);
     $this->assertInstanceOf(User::class, $anonymous);
 
-    $this->assertSame('Anonymous', $anonymous->getDisplayName());
+    $this->assertSame('Nameless visitor', $anonymous->getDisplayName());
 
     $label = EntityAutocomplete::getEntityLabels([$anonymous]);
     $this->assertSame('0', EntityAutocomplete::extractEntityIdFromAutocompleteInput($label));
