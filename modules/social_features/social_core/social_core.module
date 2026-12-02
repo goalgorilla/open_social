@@ -1110,7 +1110,7 @@ function social_core_form_alter(
         // When the "Promoted to front page" field or the "Sticky at top of
         // lists" field is enabled then move their wrapper (the "Promotion
         // options" sub-section) to the "Settings" section.
-        // @see \Drupal\node\NodeForm::form().
+        // @see \Drupal\node\Form\NodeForm::form().
         if ($has_option_fields) {
           $form['options']['#group'] = 'group_settings';
 

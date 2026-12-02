@@ -27,7 +27,6 @@ class CleanExpiredUploads {
   /**
    * The cron hook implementation.
    */
-  // @phpstan-ignore-next-line
   #[Hook('cron')]
   public function cron() : void {
     /** @var \Drupal\signed_file_upload\Entity\UploadSessionRecord[] $expired_uploads */

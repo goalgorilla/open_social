@@ -19,7 +19,7 @@
         "drupal/color": "^2.0@alpha",
         "drupal/config_modify": "^1",
         "drupal/config_update": "2.0.0-alpha4",
-        "drupal/core": "^10.6.19",
+        "drupal/core": "^11.4",
         "drupal/core-composer-scaffold": "^11",
         "drupal/crop": "2.4.0",
         "drupal/csv_serialization": "2.1.0 || ~3.0 || ~4.0",
@@ -32,13 +32,13 @@
         "drupal/field_group": "4.0.0",
         "drupal/flag": "^4.0@beta",
         "drupal/flexible_permissions": "2.0.1",
-        "drupal/gin": "^3.1 || ^5.0.16",
+        "drupal/gin": "^5.0.16",
         "drupal/ginvite": "3.0.4",
         "drupal/graphql": "^5",
         "drupal/graphql_oauth": "1.0.0-alpha4",
         "drupal/grequest": "^2.2",
         "drupal/group": "2.3.2",
-        "drupal/hux": "1.6.1",
+        "drupal/hux": "1.8.1",
         "drupal/image_effects": "^4.0",
         "drupal/image_widget_crop": "3.0.0",
         "drupal/inline_entity_form": "^3.0",
@@ -151,9 +151,12 @@
             "drupal/color": {
                 "Issue #1236098: Notice: Undefined index: 'base' in _color_rewrite_stylesheet()": "https://www.drupal.org/files/issues/2023-10-30/undefined-index-in-_color_rewrite_stylesheet-1236098-59.patch"
             },
+            "drupal/config_modify": {
+                "PROD-31073: Load the update_helper Updater lazily to avoid a circular service reference on Drupal 11.4": "https://multiverse.getopensocial.com/download/patches/238/71309c8b216f4f14a9b7bce8586338ff4e5a3c75ed04fcb27e06c3bc983021ad/prod-31073-load-the-update-helper-updater-lazily-to-avoid-a-circular-service-reference-on-drupal-11-4.patch"
+            },
             "drupal/core": {
-                "Restrict images to this site blocks image style derivatives": "https://www.drupal.org/files/issues/2019-05-10/2528214-54.patch",
-                "Optimize getCommentedEntity()": "https://www.drupal.org/files/issues/2018-12-28/2580551-72.patch",
+                "Issue #2528214: Restrict images to this site blocks image style derivatives": "https://www.drupal.org/files/issues/2026-12-02/2528214-92-mr-16542-11.4.x.patch",
+                "Optimize getCommentedEntity()": "https://multiverse.getopensocial.com/download/patches/241/cfa1d28e28cf57a0a894600539685d88c073aafed1d1e863e2c8fb651b816148/optimize-getcommentedentity-.patch",
                 "Default role id causes issues with validation on VBO": "https://www.drupal.org/files/issues/2018-05-24/2974925-default-rid-config-causes-illegal-error.patch",
                 "Ensure views exposed form in a form block keeps contextual arguments (Updated)": "https://www.drupal.org/files/issues/2020-06-17/views-exposed-form-block-args-2821962-39-8.9-notest.patch",
                 "10.x Display Bug when using #states (Forms API) with Ajax Request": "https://www.drupal.org/files/issues/2023-12-18/1091852-186.patch",
@@ -162,15 +165,14 @@
                 "Pagination does not work correctly for comment fields that are rendered using #lazy_builder": "https://www.drupal.org/files/issues/2020-12-22/pagination-does-not-work-with-lazy-builder-3189538-2.patch",
                 "Providing default route value for entity forms is not possible": "https://www.drupal.org/files/issues/2020-12-29/2921093-18.patch",
                 "Selecting the same day in a date between filter returns no results": "https://www.drupal.org/files/issues/2020-07-06/2842409-15.patch",
-                "Issue #2708411: [PP-1] editor.module's editor_file_reference filter not tracking file usage correctly for translations": "https://multiverse.getopensocial.com/download/patches/203/fc4455af3a2bc826c432719fa503bcb704b7dced2fe3cd7e206e5bba1330d3e2/prod-33394-issue-2708411-pp-1-editor-module-s-editor-file-reference-filter-not-tracking-file-usage-correctly-for-translations.patch",
+                "Issue #2708411: [PP-1] editor.module's editor_file_reference filter not tracking file usage correctly for translations": "https://multiverse.getopensocial.com/download/patches/243/f55c59b4fc0a556974376db98953fe85d8dd053e8acfacfe56bda0e4df326e8f/issue-2708411-pp-1-editor-module-s-editor-file-reference-filter-not-tracking-file-usage-correctly-for-translations.patch",
                 "Flood MemoryBackend::events[] key of micro time cannot guarantee uniqueness": "https://www.drupal.org/files/issues/2023-04-07/2910000-mr-1451-d95--floodmemorybackend-time-local_0.diff",
                 "Issue #2998390: Cache is not invalidated when comment deleted": "https://www.drupal.org/files/issues/2022-02-07/2998390-8.patch",
-                "Issue #2107455: Image field default value not shown when upload destination set to private file storage": "https://multiverse.getopensocial.com/download/patches/179/2fb446caf2b6da558d740c11c761669c7aef07a992e41c34013a7ad58f0e68eb/issue-2107455-image-field-default-value-not-shown-when-upload-destination-set-to-private-file-storage.patch",
+                "Issue #2107455: Image field default value not shown when upload destination set to private file storage": "https://multiverse.getopensocial.com/download/patches/240/f7728e0a12a350ada5a3294a902d9f870ed9d5e6e98390238daa7c20862195fa/issue-2107455-image-field-default-value-not-shown-when-upload-destination-set-to-private-file-storage.patch",
                 "2924783 - Fatal error on entity autocomplete widget if entity label contains parentheses": "https://www.drupal.org/files/issues/2021-04-18/2924783-18.patch",
                 "Issue #3395358 - Redirecting a request during delete an entity when the redirect are disabled": "https://www.drupal.org/files/issues/2023-10-19/drupal-redirect-disable-validation-on-delete-entity-3395358-2.patch",
-                "Issue #3416251: Drupal 10.1.x revert of modal windows for entity delete operation": "https://www.drupal.org/files/issues/2024-08-14/3416251-4-revert-core-entity-delete-modal-changes.patch",
-                "Issue #3468860: JS #states behavior does not have a detach method": "https://www.drupal.org/files/issues/2024-08-19/3468860-2-form-field-states.patch",
-                "Issue #3460773 array_diff(): Argument #2 must be of type array, null given in array_diff() (line 702 [...] core/lib/Drupal/Core/Theme/Registry.php)": "https://www.drupal.org/files/issues/2024-07-11/ThemeRegistry_0.patch"
+                "Issue #3416251: Drupal 10.1.x revert of modal windows for entity delete operation": "https://multiverse.getopensocial.com/download/patches/245/f0892ecf09a0b8ae2b6af6955cba175d5b17630292f5dfe1b49f06fbd2be8550/issue-3416251-drupal-10-1-x-revert-of-modal-windows-for-entity-delete-operation.patch",
+                "Issue #3468860: JS #states behavior does not have a detach method": "https://www.drupal.org/files/issues/2024-08-19/3468860-2-form-field-states.patch"
             },
             "drupal/crop": {
                 "Issue #3293782: Crop API is not appending a hash when the image styles are converted to WEBP": "https://www.drupal.org/files/issues/2025-06-23/crop-3293782-25-append-has-for-webp-image-style-urls.patch"
@@ -184,9 +186,6 @@
             },
             "drupal/flag": {
                 "Add relationship to flagged entities when Flagging is base table": "https://www.drupal.org/files/issues/2021-11-08/2723703-76.patch"
-            },
-            "drupal/gin": {
-                "Issue #3630927: Gin module SA-CONTRIB-2026-219": "https://www.drupal.org/files/issues/2026-10-14/social-gin-tooltip-xss-3630927-2.patch"
             },
             "drupal/ginvite": {
                 "PROD-35963: Fix fatal error on group invite page": "https://multiverse.getopensocial.com/download/patches/226/aef5fcfd1702a8d00dfd965745068201a40946c224ee88a0212269de7dab1e32/fix-fatal-error-on-group-invite-page.patch"
@@ -208,8 +207,7 @@
                 "Issue #3380199: ProfileLabelEvent PHP types hinder internationalization": "https://www.drupal.org/files/issues/2023-08-09/profile-3380199-3.patch"
             },
             "drupal/search_api": {
-                "Issue #2949022: Ensure field definition allowed values callbacks are used for field filter callbacks": "https://www.drupal.org/files/issues/2025-11-25/search_api-views_filter_options_callback-2949022-21.patch",
-                "Issue #3454939: Declaration of Drupal\\search_api_solr\\Plugin\\search_api\\backend\\SearchApiSolrBackend::__sleep() must be compatible": "https://www.drupal.org/files/issues/2024-06-17/3454939-search-api-solr-core-10.patch"
+                "Issue #2949022: Ensure field definition allowed values callbacks are used for field filter callbacks": "https://www.drupal.org/files/issues/2025-11-25/search_api-views_filter_options_callback-2949022-21.patch"
             },
             "drupal/simple_oauth": {
                 "Issue #3574042: Classes should not store references to the config as class properties": "https://multiverse.getopensocial.com/download/patches/223/8ae712b1760019f630bceb6f5ef76ef7c675fbe3f7b18bf02c6ebe4bc895cedd/issue-3574042-classes-should-not-store-references-to-the-config-as-class-properties-6-0-9.patch"

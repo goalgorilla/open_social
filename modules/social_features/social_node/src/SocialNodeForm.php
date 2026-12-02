@@ -10,7 +10,7 @@ use Drupal\Core\Entity\EntityTypeBundleInfoInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\TempStore\PrivateTempStoreFactory;
-use Drupal\node\NodeForm;
+use Drupal\node\Form\NodeForm;
 use Drupal\social_node\Service\SocialNodeMessengerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 

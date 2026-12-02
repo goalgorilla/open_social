@@ -29,7 +29,6 @@ function signed_file_upload_file_download(string $uri) : ?int {
 /**
  * Implements hook_cron().
  */
-// @phpstan-ignore-next-line
 #[LegacyHook]
 function signed_file_upload_cron() : void {
   \Drupal::service(CleanExpiredUploads::class)->cron();
