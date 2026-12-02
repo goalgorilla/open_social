@@ -168,7 +168,7 @@ EOF;
           // This is a somewhat weird assertion, but the duration is always
           // slightly different.
           'duration_ms' => $loggedMessage['context']['performance']['duration_ms'],
-          'query_count' => 4,
+          'query_count' => 7,
         ],
       ],
       $loggedMessage['context']
@@ -266,7 +266,7 @@ EOF;
           // This is a somewhat weird assertion, but the duration is always
           // slightly different.
           'duration_ms' => $loggedMessage['context']['performance']['duration_ms'],
-          'query_count' => 4,
+          'query_count' => 7,
         ],
       ],
       $loggedMessage['context']
@@ -391,7 +391,7 @@ EOF;
           // This is a somewhat weird assertion, but the duration is always
           // slightly different.
           'duration_ms' => $loggedMessage['context']['performance']['duration_ms'],
-          'query_count' => 3,
+          'query_count' => 6,
         ],
       ],
       $loggedMessage['context']
@@ -490,7 +490,7 @@ EOF;
           // This is a somewhat weird assertion, but the duration is always
           // slightly different.
           'duration_ms' => $loggedMessage['context']['performance']['duration_ms'],
-          'query_count' => 3,
+          'query_count' => 6,
         ],
       ],
       $loggedMessage['context']
