@@ -75,8 +75,15 @@ class EntityAccessByFieldPermissions implements ContainerInjectionInterface {
       foreach ($fields as $field_name => $field) {
         if (!empty($field['bundles'])) {
           foreach ($field['bundles'] as $bundle_id) {
-            /** @var \Drupal\field\Entity\FieldConfig $field_storage */
+            /** @var \Drupal\field\FieldStorageConfigInterface|null $field_storage */
             $field_storage = FieldStorageConfig::loadByName($entity_type, $field_name);
+
+            // Since Drupal 11 the field map also lists bundle fields that are
+            // defined in code, such as "role_visibility". They have no
+            // configurable storage and never had permissions here.
+            if ($field_storage === NULL) {
+              continue;
+            }
 
             // Gets allowed values from function if exists.
             $function = $field_storage->getSetting('allowed_values_function');
