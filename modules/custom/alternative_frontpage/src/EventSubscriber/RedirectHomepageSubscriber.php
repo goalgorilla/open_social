@@ -9,7 +9,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Installer\InstallerKernel;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
-use Drupal\Core\Path\PathMatcher;
+use Drupal\Core\Path\PathMatcherInterface;
 use Drupal\Core\PathProcessor\InboundPathProcessorInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Session\AccountProxy;
@@ -51,9 +51,9 @@ class RedirectHomepageSubscriber implements EventSubscriberInterface {
   /**
    * Protected var for the path matcher.
    *
-   * @var \Drupal\Core\Path\PathMatcher
+   * @var \Drupal\Core\Path\PathMatcherInterface
    */
-  protected PathMatcher $pathMatcher;
+  protected PathMatcherInterface $pathMatcher;
 
   /**
    * Protected var entityTypeManager.
@@ -99,7 +99,7 @@ class RedirectHomepageSubscriber implements EventSubscriberInterface {
    *   Config factory.
    * @param \Drupal\Core\Session\AccountProxy $current_user
    *   The current user.
-   * @param \Drupal\Core\Path\PathMatcher $path_matcher
+   * @param \Drupal\Core\Path\PathMatcherInterface $path_matcher
    *   The path matcher.
    * @param \Drupal\Core\State\StateInterface $state
    *   The state.
@@ -116,7 +116,7 @@ class RedirectHomepageSubscriber implements EventSubscriberInterface {
     UserData $user_data,
     ConfigFactory $config_factory,
     AccountProxy $current_user,
-    PathMatcher $path_matcher,
+    PathMatcherInterface $path_matcher,
     StateInterface $state,
     EntityTypeManagerInterface $entity_type_manager,
     LanguageManagerInterface $language_manager,

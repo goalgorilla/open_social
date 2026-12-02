@@ -25,11 +25,7 @@ class PostViewBuilder extends EntityViewBuilder {
    * {@inheritdoc}
    */
   public static function trustedCallbacks() {
-    return [
-      'build',
-      'buildMultiple',
-      'renderLinks',
-    ];
+    return array_merge(parent::trustedCallbacks(), ['renderLinks']);
   }
 
   /**
