@@ -7,6 +7,7 @@ use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Render\Renderer;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\filter\FilterPluginManager;
 use Drupal\social_embed\Plugin\Filter\SocialEmbedConvertUrlToEmbedFilter;
 use Drupal\social_embed\Service\SocialEmbedHelper;
 use Drupal\social_embed\SocialUrlEmbedHelper;
@@ -48,6 +49,7 @@ class SocialEmbedConvertUrlToEmbedFilterTest extends UnitTestCase {
       $current_user,
       $this->createMock(Renderer::class),
       $this->createMock(ModuleHandlerInterface::class),
+      $this->createMock(FilterPluginManager::class),
     );
 
     $this->urlEmbedHelper = $this->createMock(SocialUrlEmbedHelper::class);

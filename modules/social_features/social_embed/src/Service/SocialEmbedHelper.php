@@ -6,6 +6,7 @@ use Drupal\Component\Uuid\UuidInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Render\Renderer;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\filter\FilterPluginManager;
 use Drupal\filter\FilterProcessResult;
 
 /**
@@ -52,8 +53,16 @@ class SocialEmbedHelper {
    *   Renderer services.
    * @param \Drupal\Core\Extension\ModuleHandlerInterface $module_handler
    *   The module handler service.
+   * @param \Drupal\filter\FilterPluginManager $filterManager
+   *   The filter plugin manager.
    */
-  public function __construct(UuidInterface $uuid_generator, AccountProxyInterface $current_user, Renderer $renderer, ModuleHandlerInterface $module_handler) {
+  public function __construct(
+    UuidInterface $uuid_generator,
+    AccountProxyInterface $current_user,
+    Renderer $renderer,
+    ModuleHandlerInterface $module_handler,
+    protected FilterPluginManager $filterManager,
+  ) {
     $this->uuidGenerator = $uuid_generator;
     $this->currentUser = $current_user;
     $this->renderer = $renderer;
@@ -351,6 +360,28 @@ class SocialEmbedHelper {
     $this->moduleHandler->alter('social_embed_placeholder', $output);
 
     return $this->renderer->render($output);
+  }
+
+  /**
+   * Turns a URL or an email address into a link, as the core URL filter does.
+   *
+   * Replaces _filter_url(), which is deprecated in drupal:11.4.0 and needs the
+   * calling filter to carry the URL filter settings.
+   *
+   * @param string $url
+   *   The URL or the email address.
+   * @param string $langcode
+   *   The language code of the text being filtered.
+   *
+   * @return string
+   *   The link markup.
+   */
+  public function getUrlLinkMarkup(string $url, string $langcode): string {
+    /** @var \Drupal\filter\Plugin\FilterInterface $filter */
+    $filter = $this->filterManager->createInstance('filter_url', [
+      'settings' => ['filter_url_length' => 72],
+    ]);
+    return $filter->process($url, $langcode)->getProcessedText();
   }
 
 }

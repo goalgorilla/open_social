@@ -139,13 +139,6 @@ class SocialEmbedUrlEmbedFilter extends UrlEmbedFilter {
   public function process($text, $langcode): FilterProcessResult {
     $result = new FilterProcessResult($text);
 
-    // Add settings in case we need to use _filter_url().
-    $this->setConfiguration([
-      'settings' => [
-        'filter_url_length' => 72,
-      ],
-    ]);
-
     if (strpos($text, 'data-embed-url') !== FALSE) {
       // Load settings.
       $embed_settings = $this->configFactory->get('social_embed.settings');
@@ -165,7 +158,7 @@ class SocialEmbedUrlEmbedFilter extends UrlEmbedFilter {
         // embed are refused by the URL embed helper itself, and fall back to
         // the plain link below.
         if ($count > $embed_settings->get('max_embeds_per_content')) {
-          $this->replaceNodeContent($node, _filter_url($url, $this));
+          $this->replaceNodeContent($node, $this->embedHelper->getUrlLinkMarkup($url, $langcode));
           continue;
         }
 
@@ -173,7 +166,7 @@ class SocialEmbedUrlEmbedFilter extends UrlEmbedFilter {
         try {
           $info = $this->socialUrlEmbedHelper->getUrlInfo($url);
           if ($info === NULL) {
-            $this->replaceNodeContent($node, _filter_url($url, $this));
+            $this->replaceNodeContent($node, $this->embedHelper->getUrlLinkMarkup($url, $langcode));
             continue;
           }
 
@@ -207,9 +200,9 @@ class SocialEmbedUrlEmbedFilter extends UrlEmbedFilter {
           // If the $url_output is empty, that means URL is non-embeddable.
           // So, we return the original url instead of blank output.
           if ($url_output == NULL || $url_output == '') {
-            // The reason of using _filter_url() function here is to make
-            // sure that the maximum URL cases e.g., emails are covered.
-            $url_output = UrlHelper::isValid($url) ? _filter_url($url, $this) : Html::escape($url);
+            // Link it as the core URL filter does, which also covers
+            // email addresses.
+            $url_output = UrlHelper::isValid($url) ? $this->embedHelper->getUrlLinkMarkup($url, $langcode) : Html::escape($url);
           }
         }
 

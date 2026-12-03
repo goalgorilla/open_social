@@ -8,6 +8,7 @@ use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Render\Renderer;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\filter\FilterPluginManager;
 use Drupal\social_embed\Service\SocialEmbedHelper;
 use Drupal\social_embed\SocialUrlEmbedHelper;
 use Drupal\Tests\UnitTestCase;
@@ -55,6 +56,7 @@ class SocialUrlEmbedHelperTest extends UnitTestCase {
       $this->createMock(AccountProxyInterface::class),
       $this->createMock(Renderer::class),
       $this->createMock(ModuleHandlerInterface::class),
+      $this->createMock(FilterPluginManager::class),
     );
 
     $this->helper = new SocialUrlEmbedHelper(
