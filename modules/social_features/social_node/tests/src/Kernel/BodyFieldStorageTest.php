@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\social_node\Kernel;
 
-use Drupal\Core\Config\FileStorage;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\field\Entity\FieldStorageConfig;
 
 /**
  * Tests that Social Node provides the node body field storage.
+ *
+ * Since Drupal 11.3 the node module no longer ships the body field storage, so
+ * Social Node ships it in config/install. It can't be optional config: during
+ * a site install optional config is only created once every module is in, and
+ * the content type modules that ship a body field need the storage before.
  *
  * @group social_node
  */
@@ -22,9 +26,11 @@ class BodyFieldStorageTest extends KernelTestBase {
     'system',
     'user',
     'field',
+    'file',
     'filter',
     'text',
     'node',
+    'entity_access_by_field',
     'social_node',
   ];
 
@@ -36,18 +42,15 @@ class BodyFieldStorageTest extends KernelTestBase {
 
     $this->installEntitySchema('user');
     $this->installEntitySchema('node');
-    $this->container->get('module_handler')->loadInclude('social_node', 'install');
   }
 
   /**
-   * The storage is created when the node module did not provide it.
+   * Installing Social Node's default config creates the body field storage.
    */
-  public function testCreatesMissingStorage(): void {
-    // Since Drupal 11.3 the node module no longer ships the storage. Remove
-    // any copy an older core created so this test covers both versions.
-    FieldStorageConfig::loadByName('node', 'body')?->delete();
+  public function testInstallsBodyFieldStorage(): void {
+    $this->assertEmpty(FieldStorageConfig::loadMultiple(['node.body']));
 
-    _social_node_ensure_body_field_storage();
+    $this->installConfig(['social_node']);
 
     $storage = FieldStorageConfig::loadByName('node', 'body');
     $this->assertNotNull($storage);
@@ -56,38 +59,6 @@ class BodyFieldStorageTest extends KernelTestBase {
     $this->assertTrue($storage->isTranslatable());
     $this->assertTrue($storage->get('persist_with_no_fields'));
     $this->assertFalse($storage->isLocked());
-  }
-
-  /**
-   * An existing storage is left alone.
-   */
-  public function testKeepsExistingStorage(): void {
-    FieldStorageConfig::loadByName('node', 'body')?->delete();
-    $existing = FieldStorageConfig::create([
-      'field_name' => 'body',
-      'entity_type' => 'node',
-      'type' => 'text_with_summary',
-      'persist_with_no_fields' => TRUE,
-    ]);
-    $existing->save();
-
-    _social_node_ensure_body_field_storage();
-
-    $this->assertSame($existing->uuid(), FieldStorageConfig::loadByName('node', 'body')?->uuid());
-  }
-
-  /**
-   * Our copy matches the one the node module ships, while it still does.
-   */
-  public function testMatchesNodeModuleCopy(): void {
-    $node_path = $this->container->get('extension.list.module')->getPath('node') . '/config/install';
-    $core_copy = (new FileStorage($node_path))->read('field.storage.node.body');
-    if ($core_copy === FALSE) {
-      $this->markTestSkipped('The node module no longer ships field.storage.node.body.');
-    }
-
-    $social_node_path = $this->container->get('extension.list.module')->getPath('social_node') . '/config/optional';
-    $this->assertSame($core_copy, (new FileStorage($social_node_path))->read('field.storage.node.body'));
   }
 
 }
