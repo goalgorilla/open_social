@@ -94,8 +94,10 @@ class Block extends PreprocessBase implements ContainerFactoryPluginInterface {
     $region = '';
 
     // Blocks don't work well without an id. Unfortunately layout builder blocks
-    // don't have one by default, so we generate one.
-    if (empty($variables['elements']['#id']) && !empty($variables['content']['_layout_builder'])) {
+    // don't have one by default, so we generate one. Layout builder sets
+    // #in_preview on the blocks it renders, #block_content tells us it is
+    // block content.
+    if (empty($variables['elements']['#id']) && isset($variables['elements']['#in_preview']) && isset($variables['content']['#block_content'])) {
       $region = '_LAYOUT_BUILDER_DO_NOT_CHANGE';
       $variables['elements']['#id'] = Html::getUniqueId('_LAYOUT_BUILDER_DO_NOT_CHANGE');
       $variables['attributes']['id'] = $variables['elements']['#id'];
