@@ -6,6 +6,7 @@
  */
 
 use Drupal\Core\Block\BlockPluginInterface;
+use Drupal\Core\Config\NullStorage;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Form\FormStateInterface;
@@ -519,8 +520,12 @@ function social_user_form_user_admin_settings_submit(array $form, FormStateInter
 
   // On single-language sites there are no language overrides to worry about;
   // the form's displayed value and the default collection are the same, so
-  // writing to the default is correct.
-  if (!$language_manager instanceof ConfigurableLanguageManagerInterface) {
+  // writing to the default is correct. The same goes for a language whose
+  // overrides are not used, those get a null storage.
+  $override = $language_manager instanceof ConfigurableLanguageManagerInterface
+    ? $language_manager->getLanguageConfigOverride($langcode, 'social_user.settings')
+    : NULL;
+  if ($override === NULL || $override->getStorage() instanceof NullStorage) {
     $config->set('signup_help', $form_state->getValue('signup_help'));
     $config->set('login_help', $form_state->getValue('login_help'));
     $config->save();
@@ -529,7 +534,6 @@ function social_user_form_user_admin_settings_submit(array $form, FormStateInter
 
   // Persist the submitted help texts into the same language override the form
   // read from, so the saved value immediately matches what the admin sees.
-  $override = $language_manager->getLanguageConfigOverride($langcode, 'social_user.settings');
   $override->set('signup_help', $form_state->getValue('signup_help'));
   $override->set('login_help', $form_state->getValue('login_help'));
   $override->save();
