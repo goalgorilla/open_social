@@ -136,12 +136,12 @@ class DashboardController extends SystemController {
    */
   public function redirectCustomizedHomepage(): RedirectResponse {
     if ($this->getHomePageheroBlockid() !== NULL) {
-      $url = "/block/{$this->getHomePageheroBlockid()}";
+      $url = Url::fromRoute('entity.block_content.edit_form', ['block_content' => $this->getHomePageheroBlockid()]);
     }
     else {
-      $url = "/block/add/hero_call_to_action_block";
+      $url = Url::fromRoute('block_content.add_form', ['block_content_type' => 'hero_call_to_action_block']);
     }
-    return new RedirectResponse(Url::fromUserInput($url)->toString(), 302);
+    return new RedirectResponse($url->toString(), 302);
   }
 
   /**
