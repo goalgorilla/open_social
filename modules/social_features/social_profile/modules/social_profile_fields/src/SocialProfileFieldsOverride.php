@@ -19,11 +19,38 @@ class SocialProfileFieldsOverride implements ConfigFactoryOverrideInterface {
   use StringTranslationTrait;
 
   /**
+   * Constructs a SocialProfileFieldsOverride object.
+   *
+   * @param \Drupal\Core\Config\StorageInterface $configStorage
+   *   The active config storage.
+   */
+  public function __construct(
+    protected StorageInterface $configStorage,
+  ) {}
+
+  /**
    * Returns config overrides.
    */
   public function loadOverrides($names) {
     $overrides = [];
     $config_factory = \Drupal::service('config.factory');
+
+    $overridden = [
+      'core.entity_form_display.profile.profile.default',
+      'search_api.index.social_all',
+      'search_api.index.social_users',
+    ];
+    if (array_intersect($overridden, $names) === []) {
+      return $overrides;
+    }
+
+    // The overrides add the nickname field, so they only apply once its
+    // storage exists. When a module and its dependencies are installed
+    // together, this override is already active while the field storage
+    // isn't created yet, and the search indexes can't resolve the field.
+    if (!$this->configStorage->exists('field.storage.profile.field_profile_nick_name')) {
+      return $overrides;
+    }
 
     // Add field_group and field_comment_files.
     $config_name = 'core.entity_form_display.profile.profile.default';
