@@ -18,7 +18,7 @@ class SocialMinkContext extends MinkContext {
    *
    * Makes the step case insensitive.
    */
-  public function assertRegionHeading($heading, $region) {
+  public function assertRegionHeading(string $heading, string $region): void {
     $regionObj = $this->getRegion($region);
 
     foreach (array('h1', 'h2', 'h3', 'h4', 'h5', 'h6') as $tag) {
@@ -38,7 +38,7 @@ class SocialMinkContext extends MinkContext {
   /**
    * @override MinkContext::assertCheckBox()
    */
-  public function assertCheckBox($checkbox) {
+  public function assertCheckBox(string $checkbox): void {
     $this->getSession()->executeScript("
       var inputs = document.getElementsByTagName('input');
       for (var i = 0; i < inputs.length; i++) {
@@ -909,7 +909,7 @@ JS
    * 2. Handles VBO operations with button state checks.
    * 3. Uses a reduced timeout to fail faster on actual AJAX issues.
    */
-  public function iWaitForAjaxToFinish($event = null) {
+  public function iWaitForAjaxToFinish(mixed $event = NULL): void {
     $session = $this->getSession();
     $page = $session->getPage();
     $justLoaded = FALSE;
