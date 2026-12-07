@@ -4,6 +4,7 @@ namespace Drupal\social_profile_fields\Form;
 
 use Drupal\Core\Cache\CacheTagsInvalidator;
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\TypedConfigManagerInterface;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\Core\Entity\EntityFieldManagerInterface;
@@ -67,6 +68,8 @@ class SocialProfileFieldsSettingsForm extends ConfigFormBase implements Containe
    *
    * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
    *   The config factory.
+   * @param \Drupal\Core\Config\TypedConfigManagerInterface $typed_config_manager
+   *   The typed config manager.
    * @param \Drupal\social_profile_fields\SocialProfileFieldsHelper $profile_fields_helper
    *   Profile fields helper.
    * @param \Drupal\Core\Database\Connection $database
@@ -82,6 +85,7 @@ class SocialProfileFieldsSettingsForm extends ConfigFormBase implements Containe
    */
   public function __construct(
     ConfigFactoryInterface $config_factory,
+    TypedConfigManagerInterface $typed_config_manager,
     SocialProfileFieldsHelper $profile_fields_helper,
     Connection $database,
     CacheTagsInvalidator $cache_tags_invalidator,
@@ -89,7 +93,7 @@ class SocialProfileFieldsSettingsForm extends ConfigFormBase implements Containe
     EntityTypeManagerInterface $entity_type_manager,
     EntityFieldManagerInterface $entity_field_manager,
   ) {
-    parent::__construct($config_factory);
+    parent::__construct($config_factory, $typed_config_manager);
     $this->profileFieldsHelper = $profile_fields_helper;
     $this->database = $database;
     $this->cacheTagsInvalidator = $cache_tags_invalidator;
@@ -104,6 +108,7 @@ class SocialProfileFieldsSettingsForm extends ConfigFormBase implements Containe
   public static function create(ContainerInterface $container) {
     return new static(
       $container->get('config.factory'),
+      $container->get('config.typed'),
       $container->get('social_profile_fields.helper'),
       $container->get('database'),
       $container->get('cache_tags.invalidator'),

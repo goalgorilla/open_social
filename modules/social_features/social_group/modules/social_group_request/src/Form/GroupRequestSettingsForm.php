@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\social_group_request\Form;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\TypedConfigManagerInterface;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\social_group_request\Hooks\SocialGroupRequestFormHooks;
@@ -30,14 +31,17 @@ class GroupRequestSettingsForm extends ConfigFormBase {
    *
    * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
    *   The config factory.
+   * @param \Drupal\Core\Config\TypedConfigManagerInterface $typed_config_manager
+   *   The typed config manager.
    * @param \Drupal\social_group_request\Hooks\SocialGroupRequestFormHooks $form_hooks
    *   The social group request form hooks service.
    */
   public function __construct(
     ConfigFactoryInterface $config_factory,
+    TypedConfigManagerInterface $typed_config_manager,
     SocialGroupRequestFormHooks $form_hooks,
   ) {
-    parent::__construct($config_factory);
+    parent::__construct($config_factory, $typed_config_manager);
     $this->formHooks = $form_hooks;
   }
 
@@ -47,6 +51,7 @@ class GroupRequestSettingsForm extends ConfigFormBase {
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('config.factory'),
+      $container->get('config.typed'),
       $container->get('social_group_request.form_hooks'),
     );
   }

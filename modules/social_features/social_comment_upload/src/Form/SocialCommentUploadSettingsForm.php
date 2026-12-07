@@ -3,6 +3,7 @@
 namespace Drupal\social_comment_upload\Form;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\TypedConfigManagerInterface;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Form\ConfigFormBase;
@@ -26,8 +27,8 @@ class SocialCommentUploadSettingsForm extends ConfigFormBase implements Containe
   /**
    * {@inheritdoc}
    */
-  public function __construct(ConfigFactoryInterface $config_factory, ModuleHandlerInterface $moduleHandler) {
-    parent::__construct($config_factory);
+  public function __construct(ConfigFactoryInterface $config_factory, TypedConfigManagerInterface $typed_config_manager, ModuleHandlerInterface $moduleHandler) {
+    parent::__construct($config_factory, $typed_config_manager);
     $this->moduleHandler = $moduleHandler;
   }
 
@@ -37,6 +38,7 @@ class SocialCommentUploadSettingsForm extends ConfigFormBase implements Containe
   public static function create(ContainerInterface $container) {
     return new static(
       $container->get('config.factory'),
+      $container->get('config.typed'),
       $container->get('module_handler')
     );
   }

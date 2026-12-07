@@ -3,6 +3,7 @@
 namespace Drupal\social\Installer\Form;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\TypedConfigManagerInterface;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\State\StateInterface;
@@ -31,13 +32,15 @@ class ModuleConfigureForm extends ConfigFormBase {
    *
    * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
    *   The factory for configuration objects.
+   * @param \Drupal\Core\Config\TypedConfigManagerInterface $typed_config_manager
+   *   The typed config manager.
    * @param \Drupal\Core\State\StateInterface $state
    *   The Drupal state manager.
    * @param \Drupal\social\Installer\OptionalModuleManager $optional_module_manager
    *   The module extension list.
    */
-  public function __construct(ConfigFactoryInterface $config_factory, StateInterface $state, OptionalModuleManager $optional_module_manager) {
-    parent::__construct($config_factory);
+  public function __construct(ConfigFactoryInterface $config_factory, TypedConfigManagerInterface $typed_config_manager, StateInterface $state, OptionalModuleManager $optional_module_manager) {
+    parent::__construct($config_factory, $typed_config_manager);
     $this->state = $state;
     $this->optionalModuleManager = $optional_module_manager;
   }
@@ -48,6 +51,7 @@ class ModuleConfigureForm extends ConfigFormBase {
   public static function create(ContainerInterface $container) : ModuleConfigureForm {
     return new static(
       $container->get('config.factory'),
+      $container->get('config.typed'),
       $container->get('state'),
       // Create the OptionalModuleManager ourselves because it can not be
       // available as a service yet.

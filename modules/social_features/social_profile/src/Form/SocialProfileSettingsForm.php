@@ -3,6 +3,7 @@
 namespace Drupal\social_profile\Form;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\TypedConfigManagerInterface;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\Core\Form\ConfigFormBase;
@@ -51,6 +52,8 @@ class SocialProfileSettingsForm extends ConfigFormBase implements ContainerInjec
    *
    * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
    *   The config factory.
+   * @param \Drupal\Core\Config\TypedConfigManagerInterface $typed_config_manager
+   *   The typed config manager.
    * @param \Drupal\Core\Database\Connection $database
    *   The database.
    * @param \Drupal\Core\Language\LanguageManager $language_manager
@@ -58,8 +61,8 @@ class SocialProfileSettingsForm extends ConfigFormBase implements ContainerInjec
    * @param \Drupal\Core\Session\AccountInterface $current_user
    *   The current user.
    */
-  public function __construct(ConfigFactoryInterface $config_factory, Connection $database, LanguageManager $language_manager, AccountInterface $current_user) {
-    parent::__construct($config_factory);
+  public function __construct(ConfigFactoryInterface $config_factory, TypedConfigManagerInterface $typed_config_manager, Connection $database, LanguageManager $language_manager, AccountInterface $current_user) {
+    parent::__construct($config_factory, $typed_config_manager);
     $this->database = $database;
     $this->languageMananger = $language_manager;
     $this->currentUser = $current_user;
@@ -71,6 +74,7 @@ class SocialProfileSettingsForm extends ConfigFormBase implements ContainerInjec
   public static function create(ContainerInterface $container) {
     return new static(
       $container->get('config.factory'),
+      $container->get('config.typed'),
       $container->get('database'),
       $container->get('language_manager'),
       $container->get('current_user'),

@@ -3,6 +3,7 @@
 namespace Drupal\social_user_export\Form;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\TypedConfigManagerInterface;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\social_user_export\Plugin\UserExportPluginManager;
@@ -29,11 +30,13 @@ class SocialUserExportSettingsForm extends ConfigFormBase {
    *
    * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
    *   The factory for configuration objects.
+   * @param \Drupal\Core\Config\TypedConfigManagerInterface $typed_config_manager
+   *   The typed config manager.
    * @param \Drupal\social_user_export\Plugin\UserExportPluginManager $export_plugin_manager
    *   The plugin manager for export plugins.
    */
-  public function __construct(ConfigFactoryInterface $config_factory, UserExportPluginManager $export_plugin_manager) {
-    parent::__construct($config_factory);
+  public function __construct(ConfigFactoryInterface $config_factory, TypedConfigManagerInterface $typed_config_manager, UserExportPluginManager $export_plugin_manager) {
+    parent::__construct($config_factory, $typed_config_manager);
 
     $this->exportPluginManager = $export_plugin_manager;
   }
@@ -44,6 +47,7 @@ class SocialUserExportSettingsForm extends ConfigFormBase {
   public static function create(ContainerInterface $container) : SocialUserExportSettingsForm {
     return new static(
       $container->get('config.factory'),
+      $container->get('config.typed'),
       $container->get('plugin.manager.user_export_plugin')
     );
   }

@@ -3,6 +3,7 @@
 namespace Drupal\social_event_addtocal\Form;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\TypedConfigManagerInterface;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\social_event_addtocal\Plugin\SocialAddToCalendarManager;
@@ -25,11 +26,13 @@ class SocialAddToCalendarSettingsForm extends ConfigFormBase {
    *
    * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
    *   The factory for configuration objects.
+   * @param \Drupal\Core\Config\TypedConfigManagerInterface $typed_config_manager
+   *   The typed config manager.
    * @param \Drupal\social_event_addtocal\Plugin\SocialAddToCalendarManager $add_to_calendar_manager
    *   Add to calendar plugin manager.
    */
-  public function __construct(ConfigFactoryInterface $config_factory, SocialAddToCalendarManager $add_to_calendar_manager) {
-    parent::__construct($config_factory);
+  public function __construct(ConfigFactoryInterface $config_factory, TypedConfigManagerInterface $typed_config_manager, SocialAddToCalendarManager $add_to_calendar_manager) {
+    parent::__construct($config_factory, $typed_config_manager);
 
     $this->addToCalendarManager = $add_to_calendar_manager;
   }
@@ -40,6 +43,7 @@ class SocialAddToCalendarSettingsForm extends ConfigFormBase {
   public static function create(ContainerInterface $container): self {
     return new static(
       $container->get('config.factory'),
+      $container->get('config.typed'),
       $container->get('plugin.manager.social_add_to_calendar')
     );
   }
