@@ -257,7 +257,10 @@ function social_group_preprocess_group(array &$variables) {
     in_array($variables['view_mode'], ['statistic', 'hero']) &&
     $group->hasMember($account)
   ) {
-    if ($account->isAuthenticated()) {
+    if (
+      $account->isAuthenticated() &&
+      !empty($variables['content']['flag_mute_group_notifications'])
+    ) {
       $content = $renderer->render($variables['content']['flag_mute_group_notifications']);
 
       if ((string) $content) {
