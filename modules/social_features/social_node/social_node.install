@@ -34,6 +34,12 @@ function social_node_install(bool $is_syncing = FALSE): void {
     ['bypass node access']
   );
 
+  // Content is created and edited in the front-end theme. Since Drupal 11.4
+  // the node module defaults to the admin theme for this.
+  \Drupal::configFactory()->getEditable('node.settings')
+    ->set('use_admin_theme', FALSE)
+    ->save();
+
   // We need to reindex all search api indexes with nodes as a data source
   // to make sure the new search processor "social_node_query_alter"
   // is applied.
