@@ -60,10 +60,13 @@ class TitleWithSortsBlock extends PageTitleBlock implements ContainerFactoryPlug
       'title' => parent::build(),
     ];
 
+    // The class belongs on the block itself. Which key ends up there depends
+    // on the core version.
+    $block_attributes = version_compare(\Drupal::VERSION, '11.4', '>=') ? '#wrapper_attributes' : '#attributes';
     $build = [
       '#type' => 'html_tag',
       '#tag' => 'div',
-      '#attributes' => [
+      $block_attributes => [
         'class' => ['title-with-sorts'],
       ],
       '#attached' => [
