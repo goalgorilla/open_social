@@ -150,7 +150,7 @@ class TopicEditFormOtherOwnerTest extends SocialTopicGraphQLKernelTestBase {
 
     $storage = $this->container->get('entity_type.manager')->getStorage('node');
     $storage->resetCache();
-    $saved = $storage->load($topic->id());
+    $saved = $storage->load((int) $topic->id());
     $this->assertInstanceOf(NodeInterface::class, $saved);
     $this->assertSame((int) $owner_id, (int) $saved->getOwnerId(), 'The author is unchanged.');
     $this->assertSame('group', $saved->get('field_content_visibility')->value);
