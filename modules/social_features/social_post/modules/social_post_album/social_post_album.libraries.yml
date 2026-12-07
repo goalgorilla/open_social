@@ -14,7 +14,8 @@ social-post-album--popup:
       /libraries/slick-carousel/slick/slick.css: {}
       /libraries/slick-carousel/slick/slick-theme.css: {}
   js:
-    /libraries/slick-carousel/slick/slick.min.js: { minified: true }
+    # The source file carries our jQuery 4 patch, Drupal minifies it.
+    /libraries/slick-carousel/slick/slick.js: {}
     assets/js/social-post-album--popup-slider.js: { minified: true }
   dependencies:
     - core/drupal
