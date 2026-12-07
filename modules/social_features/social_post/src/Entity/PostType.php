@@ -30,7 +30,6 @@ use Drupal\Core\Config\Entity\ConfigEntityBundleBase;
  *     "uuid" = "uuid"
  *   },
  *   links = {
- *     "canonical" = "/admin/structure/post/{post_type}",
  *     "add-form" = "/admin/structure/post/add",
  *     "edit-form" = "/admin/structure/post/{post_type}/edit",
  *     "delete-form" = "/admin/structure/post/{post_type}/delete",

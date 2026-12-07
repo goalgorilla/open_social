@@ -167,6 +167,16 @@ class Post extends ContentEntityBase implements PostInterface {
   /**
    * {@inheritdoc}
    */
+  public function label() {
+    // Posts have no label field. Drupal 11 can't render a link without a
+    // title, so fall back to the display name, such as when a view links to
+    // the post a comment belongs to.
+    return parent::label() ?? (string) $this->getDisplayName();
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function getVisibility() {
     $allowed_values = $this->getPostVisibilityAllowedValues();
 
