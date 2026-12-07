@@ -313,7 +313,40 @@
   min-width: 5em;
 }
 
+/**
+ * Select2 4.1 renders the inline search next to the list of choices instead of
+ * inside it, and uses a textarea for it. Keep it on the same line as the
+ * choices and centre the placeholder like the input used to be. These rules
+ * only match the 4.1 markup, in 4.0 the search is an item in the list.
+ */
+.select2-container--default .select2-selection--multiple:has(> .select2-search--inline) .select2-selection__rendered {
+  display: inline;
+  width: auto;
+}
+
+.select2-container--default .select2-selection--multiple > .select2-search--inline {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.select2-container--default .select2-selection--multiple .select2-search--inline textarea.select2-search__field {
+  display: block;
+  box-sizing: border-box;
+  border: 0;
+  font-family: inherit;
+  line-height: 20px;
+  margin: 0;
+  overflow: hidden;
+  padding: 6px 12px;
+  resize: none;
+}
+
 .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+  /* Select2 4.1 positions this button absolutely, keep it in the flow. */
+  position: static;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
   color: #999;
   cursor: pointer;
   display: inline-block;
@@ -321,7 +354,9 @@
   margin-right: 3px;
 }
 
-.select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover,
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove:focus {
+  background-color: transparent;
   color: #333;
 }
 
@@ -482,6 +517,7 @@
 }
 
 .select2-container--default[dir="rtl"] .select2-selection--multiple .select2-selection__choice__remove {
+  border: 0;
   margin-left: 2px;
   margin-right: auto;
 }

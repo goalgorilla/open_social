@@ -111,6 +111,12 @@ form:not(.layout-builder-configure-block) {
           color: $gray;
         }
       }
+
+      // Select2 4.1 uses a textarea, which does not centre its text
+      // vertically like the input did.
+      textarea.select2-search__field {
+        padding: 6px 0;
+      }
     }
   }
 
