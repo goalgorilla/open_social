@@ -89,6 +89,7 @@ class ProfileUserSegmentRuleTest extends KernelTestBase {
     // Required by social_event.
     'profile',
     'views',
+    'filter',
     'group_core_comments',
     'menu_ui',
     'comment',

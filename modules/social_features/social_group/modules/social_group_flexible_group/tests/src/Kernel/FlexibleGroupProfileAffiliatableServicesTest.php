@@ -48,6 +48,7 @@ class FlexibleGroupProfileAffiliatableServicesTest extends KernelTestBase {
     'profile',
     'social_profile',
     'views',
+    'filter',
     'group_core_comments',
     'menu_ui',
     'comment',
