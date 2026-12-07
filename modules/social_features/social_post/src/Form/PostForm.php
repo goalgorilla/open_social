@@ -280,9 +280,11 @@ class PostForm extends ContentEntityForm {
 
     switch ($status) {
       case SAVED_NEW:
-        $message = $this->t('Your post %label has been posted.', [
-          '%label' => $this->entity->label(),
-        ]);
+        // Posts have no label field, so no %label placeholder is used here.
+        // Since PROD-37426 Post::label() falls back to the display name
+        // (needed so views can render a link to the post); interpolating
+        // it would produce "Your post post has been posted.".
+        $message = $this->t('Your post has been posted.');
 
         $this->moduleHandler->alter('social_post_message', $message, $form_state);
 
@@ -290,9 +292,7 @@ class PostForm extends ContentEntityForm {
         break;
 
       default:
-        $this->messenger()->addStatus($this->t('Your post %label has been saved.', [
-          '%label' => $this->entity->label(),
-        ]));
+        $this->messenger()->addStatus($this->t('Your post has been saved.'));
     }
   }
 
