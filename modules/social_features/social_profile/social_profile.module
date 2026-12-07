@@ -340,6 +340,9 @@ function social_profile_theme(): array {
  * attributes in the theme template.
  */
 function social_profile_preprocess_field__field_profile_image(array &$variables): void {
+  // The image attributes key depends on the core version.
+  $attributes_key = version_compare(\Drupal::VERSION, '11.4', '>=') ? '#attributes' : '#item_attributes';
+
   if ($variables['element']['#view_mode'] === 'compact') {
     $element = &$variables['items'][0]['content'];
     $url = $element['#url'];
@@ -355,7 +358,7 @@ function social_profile_preprocess_field__field_profile_image(array &$variables)
       ]);
     }
 
-    $element['#item_attributes']['alt'] = $name;
+    $element[$attributes_key]['alt'] = $name;
   }
 
   $element = $variables['element'];
@@ -377,14 +380,14 @@ function social_profile_preprocess_field__field_profile_image(array &$variables)
     $helper->alter(
       $profile,
       $variables,
-      ['items', 0, 'content', '#item_attributes'],
+      ['items', 0, 'content', $attributes_key],
     );
 
     // For node pages, this is the element that needs to be altered.
     $helper->alter(
       $profile,
       $variables,
-      ['items', 0, 'content', '0', '#item_attributes'],
+      ['items', 0, 'content', '0', $attributes_key],
     );
   }
 }
