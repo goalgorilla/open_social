@@ -6,6 +6,7 @@
  */
 
 use Drupal\Core\Config\FileStorage;
+use Drupal\Core\Datetime\Entity\DateFormat;
 use Drupal\Core\Field\FieldItemList;
 use Drupal\Core\File\FileExists;
 use Drupal\field\Entity\FieldStorageConfig;
@@ -129,6 +130,24 @@ function social_core_install() {
   _social_core_set_default_email_logo_for_socialblue();
   // Add favicon to GIN.
   _social_core_set_favicon();
+  // Pin the 'short' date format to Open Social's m/d/Y pattern.
+  _social_core_set_short_date_format();
+}
+
+/**
+ * Pins the core 'short' date format to Open Social's historical pattern.
+ *
+ * Drupal 11 changed the default 'short' date format from 'm/d/Y - H:i' to
+ * 'j M Y - H:i'. Open Social has always presented the m/d/Y short format, and
+ * sites upgraded from Drupal 10 keep their stored m/d/Y pattern across the core
+ * upgrade (config is not re-imported). Pin it here so fresh installs stay
+ * consistent with upgraded sites.
+ */
+function _social_core_set_short_date_format(): void {
+  $short = DateFormat::load('short');
+  if ($short instanceof DateFormat && $short->getPattern() === 'j M Y - H:i') {
+    $short->setPattern('m/d/Y - H:i')->save();
+  }
 }
 
 /**
@@ -1076,5 +1095,20 @@ function social_core_update_130028(): void {
 function social_core_update_130029(): void {
   if (\Drupal::moduleHandler()->moduleExists('variationcache')) {
     \Drupal::service('module_installer')->uninstall(['variationcache']);
+  }
+}
+
+/**
+ * Pin the 'short' date format to Open Social's m/d/Y pattern for Drupal 11.
+ *
+ * Drupal 11 changed the default 'short' date format to 'j M Y - H:i'. Restore
+ * the historical 'm/d/Y - H:i' pattern for sites that received the new default
+ * (only when the site still carries that new default, so customised patterns
+ * are left untouched).
+ */
+function social_core_update_130030(): void {
+  $short = DateFormat::load('short');
+  if ($short instanceof DateFormat && $short->getPattern() === 'j M Y - H:i') {
+    $short->setPattern('m/d/Y - H:i')->save();
   }
 }
