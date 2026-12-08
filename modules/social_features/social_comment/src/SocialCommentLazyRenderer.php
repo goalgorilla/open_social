@@ -97,7 +97,7 @@ class SocialCommentLazyRenderer implements TrustedCallbackInterface {
 
     if ($build_comments) {
       $build_comments['pager']['#type'] = 'pager';
-      $build_comments['pager']['#route_name'] = $this->routeMatch->getRouteObject();
+      $build_comments['pager']['#route_name'] = $this->routeMatch->getRouteName();
       $build_comments['pager']['#route_parameters'] = $this->routeMatch->getRawParameters()->all();
       if ($pager_id) {
         $build_comments['pager']['#element'] = $pager_id;
