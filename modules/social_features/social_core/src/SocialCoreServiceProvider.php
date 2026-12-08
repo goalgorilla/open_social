@@ -41,6 +41,15 @@ class SocialCoreServiceProvider extends ServiceProviderBase {
       $definition->setLazy(FALSE);
     }
 
+    // Always apply English config overrides, also when English is not
+    // translated. Sites keep customised English texts in them, for example
+    // message templates and the sign up help. The locale module sets this
+    // parameter from locale.settings, social_core comes after it in the module
+    // order so this value is the one that is used.
+    if ($container->hasParameter('language.translate_english')) {
+      $container->setParameter('language.translate_english', TRUE);
+    }
+
     // Replaces all EDA Handlers with dummies if there is no Publisher.
     // In this case we expect the class not to be found because it exists
     // outside the Open Social distribution.
