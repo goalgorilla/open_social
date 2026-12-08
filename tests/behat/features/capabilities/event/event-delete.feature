@@ -6,8 +6,7 @@ Feature: Delete Event
 
   @verified @perfect @critical
   Scenario: Successfully create event within a group
-    Given I enable the module "automated_cron"
-    And users:
+    Given users:
       | name             | status | roles        |
       | Event enrollee 1 |      1 | verified     |
       | Event enrollee 2 |      1 | verified     |
@@ -45,7 +44,7 @@ Feature: Delete Event
     And I should see "Are you sure you want to delete the content item Public event in group?"
     And I should see "This action cannot be undone."
     And I press "Delete"
-    And I wait for AJAX to finish
+    And I wait for the batch job to finish
 
     Then I should see "The Event Public event in group has been deleted."
     And I should not see "Event manager created an event in Test group"
