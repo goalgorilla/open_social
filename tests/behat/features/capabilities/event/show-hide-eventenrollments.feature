@@ -62,7 +62,8 @@ Feature: Show/hide enrollments on Event
 
   @AN @security
   Scenario: Anonymous can not see hidden enrollments
-    Given event content:
+    Given I enable the module "social_event_an_enroll"
+    And event content:
       | title                  | field_event_date  | status | field_content_visibility | field_event_an_enroll | field_hide_enrollments |
       | My Behat Event created | +8 days           | 1      | public                   | 1                     | 1                      |
     And I am an anonymous user

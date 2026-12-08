@@ -12,8 +12,8 @@ Feature: Send invite event email notifications
       | site_manager_1  | site_manager_1@example.com  | 1      | sitemanager |
       | existing_user_1 | existing_user_1@example.com | 1      | verified    |
     And event content:
-      | title         | field_event_date | status | field_content_visibility | field_event_an_enroll | author         |
-      | Invite Event  | +2 days          | 1      | public                   | 1                     | site_manager_1 |
+      | title         | field_event_date | status | field_content_visibility | author         |
+      | Invite Event  | +2 days          | 1      | public                   | site_manager_1 |
 
     # Enable "Allow invited user to skip email verification" option
     And I am logged in as an "administrator"

@@ -210,7 +210,8 @@ class SocialDrupalContext extends RawDrupalContext implements Context {
    *
    * @override DrupalContext:createNodes().
    *
-   * To support relative dates.
+   * To support relative dates and an "alias" column. The alias isn't a node
+   * field, so it is taken off the stub before the driver checks its fields.
    */
   public function createNodes($type, TableNode $nodesTable) {
     foreach ($nodesTable->getHash() as $nodeHash) {
@@ -219,11 +220,13 @@ class SocialDrupalContext extends RawDrupalContext implements Context {
       if (isset($node->field_event_date)) {
         $node->field_event_date = date('Y-m-d H:i:s', strtotime($node->field_event_date));
       }
+      $alias = $node->alias ?? NULL;
+      unset($node->alias);
       $entity = $this->nodeCreate($node);
-      if (isset($node->alias)) {
+      if (isset($alias)) {
         $path_alias = \Drupal::entityTypeManager()->getStorage('path_alias')->create([
           'path' => "/node/" . $entity->nid,
-          'alias' => $node->alias,
+          'alias' => $alias,
         ]);
         $path_alias->save();
       }
