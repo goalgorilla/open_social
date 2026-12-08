@@ -210,7 +210,14 @@ class FileContext extends RawMinkContext {
     // Issue introduced with views_data_export 1.6.0.
     $url = $this->ensureWellFormedUrl($url);
 
-    $hostname = (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'];
+    // Use the configured Mink base_url (matching iTryToDownloadFile()) rather
+    // than rebuilding the host from $_SERVER. In the Behat CLI process $_SERVER
+    // has no HTTPS flag, so the reconstructed scheme is always "http"; when the
+    // rendered href is an absolute "https://" URL the scheme mismatch defeats
+    // the "already absolute?" check below and prepends the host onto an already
+    // absolute URL (e.g. "http://host" + "https://host/file" -> cURL host
+    // "hostsnthttps"). base_url carries the correct scheme.
+    $hostname = rtrim((string) $this->getMinkParameter('base_url'), '/');
     if (strpos($url, $hostname) === FALSE) {
       $url = $hostname . $url;
     }
