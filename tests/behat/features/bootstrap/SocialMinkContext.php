@@ -345,38 +345,9 @@ JS
 JS
       );
 
-      $availableOptions = [];
-      $partialMatch = NULL;
-      foreach ($page->findAll('css', '.select2-container--open .select2-results__option') as $result) {
-        $resultText = trim($result->getText());
-        if ($resultText === '' || $result->hasClass('select2-results__message')) {
-          continue;
-        }
-        $availableOptions[] = $resultText;
-
-        if ($resultText === $entry) {
-          $result->click();
-          $this->iWaitForAjaxToFinish();
-          return;
-        }
-
-        if ($partialMatch === NULL && str_contains($resultText, $entry)) {
-          $partialMatch = $result;
-        }
-      }
-
-      if ($partialMatch !== NULL) {
-        $partialMatch->click();
-        $this->iWaitForAjaxToFinish();
-        return;
-      }
-
-      throw new \RuntimeException(sprintf(
-        'Could not select Select2 option "%s" after searching for "%s". Available options: %s',
-        $entry,
-        $value,
-        implode(', ', $availableOptions)
-      ));
+      $this->findSelect2Result('.select2-container--open .select2-results__option', $entry, $value)->click();
+      $this->iWaitForAjaxToFinish();
+      return;
     }
 
     // Legacy path for wrappers such as .form-type-select.
@@ -400,20 +371,42 @@ JS
     $select2Input->setValue($value);
     $session->wait($ajaxTimeoutMs);
 
-    // Autocomplete results can carry a suffix, such as "username (123)", so
-    // fall back to the first result that contains the entry. Not selecting
-    // anything here used to go unnoticed, because Select2 4.0 selected the
-    // highlighted result when the dropdown closed on the next click.
+    // Select2 4.1 no longer selects the highlighted result when the dropdown
+    // closes, so a step that selects nothing must fail here, not later.
+    $this->findSelect2Result('.select2-results__options li', $entry, $value)->click();
+  }
+
+  /**
+   * Finds the Select2 result to click for an entry.
+   *
+   * Autocomplete results can carry a suffix, such as "username (123)", so
+   * this falls back to the first result that contains the entry.
+   *
+   * @param string $resultsSelector
+   *   The CSS selector of the results.
+   * @param string $entry
+   *   The option text to select.
+   * @param string $value
+   *   The search value that was typed, for the error message.
+   *
+   * @return NodeElement
+   *   The exact match, or else the first partial match.
+   *
+   * @throws \RuntimeException
+   *   If no result matches.
+   */
+  private function findSelect2Result(string $resultsSelector, string $entry, string $value): NodeElement {
+    $availableOptions = [];
     $partialMatch = NULL;
-    foreach ($page->findAll('css', '.select2-results__options li') as $result) {
-      if ($result->hasClass('select2-results__message')) {
+    foreach ($this->getSession()->getPage()->findAll('css', $resultsSelector) as $result) {
+      $resultText = trim($result->getText());
+      if ($resultText === '' || $result->hasClass('select2-results__message')) {
         continue;
       }
+      $availableOptions[] = $resultText;
 
-      $resultText = trim($result->getText());
       if ($resultText === $entry) {
-        $result->click();
-        return;
+        return $result;
       }
 
       if ($partialMatch === NULL && str_contains($resultText, $entry)) {
@@ -421,9 +414,16 @@ JS
       }
     }
 
-    if ($partialMatch !== NULL) {
-      $partialMatch->click();
+    if ($partialMatch === NULL) {
+      throw new \RuntimeException(sprintf(
+        'Could not select Select2 option "%s" after searching for "%s". Available options: %s',
+        $entry,
+        $value,
+        implode(', ', $availableOptions)
+      ));
     }
+
+    return $partialMatch;
   }
 
   /**

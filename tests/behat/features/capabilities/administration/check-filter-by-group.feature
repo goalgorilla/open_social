@@ -70,7 +70,7 @@ Feature: View filtered users as site manager
     # Checks if the filter by group in a admin/people is working
     And I am logged in as an "sitemanager"
     And I am on "admin/people"
-    And I click the element with css selector ".form-item--group input"
+    And I click the element with css selector ".form-item--group .select2-search__field"
     And I should see "Flexible group"
     And I should see "Behat Group 1"
     And I should see "Behat Group 2"
