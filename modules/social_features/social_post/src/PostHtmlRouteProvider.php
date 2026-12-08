@@ -34,6 +34,22 @@ class PostHtmlRouteProvider extends AdminHtmlRouteProvider {
   }
 
   /**
+   * {@inheritdoc}
+   */
+  protected function getCanonicalRoute(EntityTypeInterface $entity_type) {
+    $route = parent::getCanonicalRoute($entity_type);
+    if ($route) {
+      // Posts have no title. Post::label() falls back to the display name
+      // ("post" or "photo") so links can render, but that must not end up as
+      // the page title heading above the post.
+      $defaults = $route->getDefaults();
+      unset($defaults['_title_callback']);
+      $route->setDefaults($defaults);
+    }
+    return $route;
+  }
+
+  /**
    * Gets the collection route.
    *
    * @param \Drupal\Core\Entity\EntityTypeInterface $entity_type
