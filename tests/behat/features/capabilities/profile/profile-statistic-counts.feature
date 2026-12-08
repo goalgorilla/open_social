@@ -20,7 +20,7 @@ Feature: Profile statistic counts
       | statistic_owner | Statistic owner topic | Body description text  | 1      | public                   | News             | en       |
     And events:
       | author          | title                 | body                   | field_event_date    | field_event_date_end | field_content_visibility | status | langcode |
-      | statistic_owner | Statistic owner event | Body description text  | 2100-01-01T12:00:00 | 2100-01-01T12:00:00  | public                   | 1      | en       |
+      | statistic_owner | Statistic owner event | Body description text  | 2049-01-01T12:00:00 | 2049-01-01T12:00:00  | public                   | 1      | en       |
     And I am on "/user"
 
     Then I should see "1" in the "#block-socialblue-profile-statistic-block .card__counter li:nth-child(1) .card__counter-quantity" element

@@ -95,8 +95,8 @@ Feature: Enroll for an event without an account
     And I fill in the custom fields for this "event"
     And I fill in the following:
       | Title                                  | Anonymous event enrollment |
-      | edit-field-event-date-0-value-date     | 2125-01-01                 |
-      | edit-field-event-date-end-0-value-date | 2125-01-01                 |
+      | edit-field-event-date-0-value-date     | 2049-01-01                 |
+      | edit-field-event-date-end-0-value-date | 2049-01-01                 |
       | edit-field-event-date-0-value-time     | 11:00:00                   |
       | edit-field-event-date-end-0-value-time | 11:00:00                   |
       | Location name                          | GG HQ                      |

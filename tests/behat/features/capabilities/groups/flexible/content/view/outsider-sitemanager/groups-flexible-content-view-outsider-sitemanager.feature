@@ -25,7 +25,7 @@ Feature: Flexible groups content view access for sitemanager users
       | Test group | Group description       | flexible_group | en       | public                          |
     And events with non-anonymous author:
       | title        | group      | body                  | field_content_visibility | field_event_date    | field_event_date_end    | langcode |
-      | Test content | Test group | Body description text | public                   | 2100-01-01T12:00:00 | 2100-01-01T12:00:00 | en       |
+      | Test content | Test group | Body description text | public                   | 2049-01-01T12:00:00 | 2049-01-01T12:00:00 | en       |
     And I am logged in as a user with the sitemanager role
 
     When I am viewing the event "Test content"
@@ -53,7 +53,7 @@ Feature: Flexible groups content view access for sitemanager users
       | Test group | Group description       | flexible_group | en       | public                          |
     And events with non-anonymous author:
       | title        | group      | body                  | field_content_visibility | field_event_date    | field_event_date_end | langcode |
-      | Test content | Test group | Body description text | community                | 2100-01-01T12:00:00 | 2100-01-01T12:00:00  | en       |
+      | Test content | Test group | Body description text | community                | 2049-01-01T12:00:00 | 2049-01-01T12:00:00  | en       |
     And I am logged in as a user with the sitemanager role
 
     When I am viewing the event "Test content"
@@ -81,7 +81,7 @@ Feature: Flexible groups content view access for sitemanager users
       | Test group | Group description       | flexible_group | en       | public                          |
     And events with non-anonymous author:
       | title        | group      | body                  | field_content_visibility | field_event_date    | field_event_date_end | langcode |
-      | Test content | Test group | Body description text | group                    | 2100-01-01T12:00:00 | 2100-01-01T12:00:00  | en       |
+      | Test content | Test group | Body description text | group                    | 2049-01-01T12:00:00 | 2049-01-01T12:00:00  | en       |
     And I am logged in as a user with the sitemanager role
 
     When I am viewing the event "Test content"
@@ -109,7 +109,7 @@ Feature: Flexible groups content view access for sitemanager users
       | Test group | Group description       | flexible_group | en       | community                       |
     And events with non-anonymous author:
       | title        | group      | body                  | field_content_visibility | field_event_date    | field_event_date_end| langcode |
-      | Test content | Test group | Body description text | public                   | 2100-01-01T12:00:00 | 2100-01-01T12:00:00 | en       |
+      | Test content | Test group | Body description text | public                   | 2049-01-01T12:00:00 | 2049-01-01T12:00:00 | en       |
     And I am logged in as a user with the sitemanager role
 
     When I am viewing the event "Test content"
@@ -137,7 +137,7 @@ Feature: Flexible groups content view access for sitemanager users
       | Test group | Group description       | flexible_group | en       | community                       |
     And events with non-anonymous author:
       | title        | group      | body                  | field_content_visibility | field_event_date    | field_event_date_end | langcode |
-      | Test content | Test group | Body description text | community                | 2100-01-01T12:00:00 | 2100-01-01T12:00:00  | en       |
+      | Test content | Test group | Body description text | community                | 2049-01-01T12:00:00 | 2049-01-01T12:00:00  | en       |
     And I am logged in as a user with the sitemanager role
 
     When I am viewing the event "Test content"
@@ -165,7 +165,7 @@ Feature: Flexible groups content view access for sitemanager users
       | Test group | Group description       | flexible_group | en       | community                       |
     And events with non-anonymous author:
       | title        | group      | body                  | field_content_visibility | field_event_date    | field_event_date_end | langcode |
-      | Test content | Test group | Body description text | group                    | 2100-01-01T12:00:00 | 2100-01-01T12:00:00  | en       |
+      | Test content | Test group | Body description text | group                    | 2049-01-01T12:00:00 | 2049-01-01T12:00:00  | en       |
     And I am logged in as a user with the sitemanager role
 
     When I am viewing the event "Test content"
@@ -193,7 +193,7 @@ Feature: Flexible groups content view access for sitemanager users
       | Test group | Group description       | flexible_group | en       | members                         |
     And events with non-anonymous author:
       | title        | group      | body                  | field_content_visibility | field_event_date    | field_event_date_end | langcode |
-      | Test content | Test group | Body description text | public                   | 2100-01-01T12:00:00 | 2100-01-01T12:00:00  | en       |
+      | Test content | Test group | Body description text | public                   | 2049-01-01T12:00:00 | 2049-01-01T12:00:00  | en       |
     And I am logged in as a user with the sitemanager role
 
     When I am viewing the event "Test content"
@@ -221,7 +221,7 @@ Feature: Flexible groups content view access for sitemanager users
       | Test group | Group description       | flexible_group | en       | members                       |
     And events with non-anonymous author:
       | title        | group      | body                  | field_content_visibility | field_event_date    | field_event_date_end | langcode |
-      | Test content | Test group | Body description text | community                | 2100-01-01T12:00:00 | 2100-01-01T12:00:00  | en       |
+      | Test content | Test group | Body description text | community                | 2049-01-01T12:00:00 | 2049-01-01T12:00:00  | en       |
     And I am logged in as a user with the sitemanager role
 
     When I am viewing the event "Test content"
@@ -249,7 +249,7 @@ Feature: Flexible groups content view access for sitemanager users
       | Test group | Group description       | flexible_group | en       | members                       |
     And events with non-anonymous author:
       | title        | group      | body                  | field_content_visibility | field_event_date    | field_event_date_end | langcode |
-      | Test content | Test group | Body description text | group                    | 2100-01-01T12:00:00 | 2100-01-01T12:00:00  | en       |
+      | Test content | Test group | Body description text | group                    | 2049-01-01T12:00:00 | 2049-01-01T12:00:00  | en       |
     And I am logged in as a user with the sitemanager role
 
     When I am viewing the event "Test content"

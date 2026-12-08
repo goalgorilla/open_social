@@ -15,7 +15,7 @@ Feature: Add event to calendar
       | regular_user       | some@example.com | 1      | UTC      |verified |
     And events with non-anonymous author:
       | title               | body        | field_content_visibility | field_event_date    | field_event_date_end | langcode |
-      | Walking in the park | lorem ipsum | public                   | 2100-01-01T10:00:00 | 2100-01-01T12:00:00  | en       |
+      | Walking in the park | lorem ipsum | public                   | 2049-01-01T10:00:00 | 2049-01-01T12:00:00  | en       |
 
     When I am logged in as "regular_user"
     And I am viewing the event "Walking in the park"
@@ -30,14 +30,14 @@ Feature: Add event to calendar
       BEGIN:VTIMEZONE
       TZID:UTC
       BEGIN:STANDARD
-      DTSTART:21000101T120000
+      DTSTART:20490101T120000
       TZNAME:UTC
       TZOFFSETTO:+0000
       TZOFFSETFROM:+0000
       END:STANDARD
       END:VTIMEZONE
-      DTSTART;TZID=UTC:21000101T100000
-      DTEND;TZID=UTC:21000101T120000
+      DTSTART;TZID=UTC:20490101T100000
+      DTEND;TZID=UTC:20490101T120000
       TRANSP:OPAQUE
       END:VEVENT
       END:VCALENDAR
@@ -49,7 +49,7 @@ Feature: Add event to calendar
 
     And events with non-anonymous author:
       | title               | body        | field_content_visibility | field_event_date    | field_event_date_end | langcode | field_event_an_enroll |
-      | Walking in the park | lorem ipsum | public                   | 2100-01-01T10:00:00 | 2100-01-01T12:00:00  | en       | 1                     |
+      | Walking in the park | lorem ipsum | public                   | 2049-01-01T10:00:00 | 2049-01-01T12:00:00  | en       | 1                     |
 
     And I am viewing the event "Walking in the park"
 
@@ -76,14 +76,14 @@ Feature: Add event to calendar
       BEGIN:VTIMEZONE
       TZID:UTC
       BEGIN:STANDARD
-      DTSTART:21000101T120000
+      DTSTART:20490101T120000
       TZNAME:UTC
       TZOFFSETTO:+0000
       TZOFFSETFROM:+0000
       END:STANDARD
       END:VTIMEZONE
-      DTSTART;TZID=UTC:21000101T100000
-      DTEND;TZID=UTC:21000101T120000
+      DTSTART;TZID=UTC:20490101T100000
+      DTEND;TZID=UTC:20490101T120000
       TRANSP:OPAQUE
       END:VEVENT
       END:VCALENDAR
@@ -98,7 +98,7 @@ Feature: Add event to calendar
       | regular_user | some@example.com | 1      | UTC      | verified |
     And events with non-anonymous author:
       | title               | body        | field_content_visibility | field_event_date    | field_event_date_end | langcode |
-      | Walking in the park | lorem ipsum | public                   | 2100-01-01T10:00:00 | 2100-01-01T12:00:00  | en       |
+      | Walking in the park | lorem ipsum | public                   | 2049-01-01T10:00:00 | 2049-01-01T12:00:00  | en       |
 
     When I am logged in as "regular_user"
     And I am viewing the event "Walking in the park"
@@ -116,7 +116,7 @@ Feature: Add event to calendar
       | regular_user | some@example.com | 1      | UTC      | verified |
     And events with non-anonymous author:
       | title               | body        | field_content_visibility | field_event_date    | field_event_date_end | langcode |
-      | Walking in the park | lorem ipsum | public                   | 2100-01-01T10:00:00 | 2100-01-01T12:00:00  | en       |
+      | Walking in the park | lorem ipsum | public                   | 2049-01-01T10:00:00 | 2049-01-01T12:00:00  | en       |
 
     When I am logged in as "regular_user"
     And I am viewing the event "Walking in the park"

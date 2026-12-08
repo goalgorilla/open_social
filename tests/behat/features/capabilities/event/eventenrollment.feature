@@ -138,7 +138,7 @@ Feature: Enroll for an event
   Scenario: Showing the correct total enrollment count.
     Given events with non-anonymous author:
       | title        | body                  | field_content_visibility | field_event_date    | field_event_date_end    | langcode |
-      | Test content | Body description text | community                | 2100-01-01T12:00:00 | 2100-01-01T12:00:00 | en       |
+      | Test content | Body description text | community                | 2049-01-01T12:00:00 | 2049-01-01T12:00:00 | en       |
     And there are 13 event enrollments for the "Test content" event
 
     When I am logged in as an "verified"
