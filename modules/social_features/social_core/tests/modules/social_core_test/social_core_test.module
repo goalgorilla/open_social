@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * @file
+ * Support module for Social Core tests.
+ */
+
+/**
+ * Implements hook_social_core_add_form_title_override().
+ */
+function social_core_test_social_core_add_form_title_override(): array {
+  return [
+    'social_core_test.add_form_title' => [
+      'label' => 'Widget',
+    ],
+  ];
+}

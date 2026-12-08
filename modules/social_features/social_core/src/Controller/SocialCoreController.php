@@ -31,11 +31,6 @@ class SocialCoreController extends ControllerBase {
   protected ViewsBulkOperationsActionProcessorInterface $actionProcessor;
 
   /**
-   * The currently active route match object.
-   */
-  private RouteMatchInterface $routeMatch;
-
-  /**
    * The invite service.
    */
   private InviteService $invite;
@@ -56,8 +51,6 @@ class SocialCoreController extends ControllerBase {
    *   The Views Bulk Operations action processor.
    * @param \Drupal\Core\Extension\ModuleHandlerInterface $module_handler
    *   The module handler.
-   * @param \Drupal\Core\Routing\RouteMatchInterface $route_match
-   *   The currently active route match object.
    * @param \Drupal\social_core\InviteService $invite
    *   The invite service.
    * @param \Drupal\Core\Language\LanguageManagerInterface $language_manager
@@ -67,14 +60,12 @@ class SocialCoreController extends ControllerBase {
     PrivateTempStoreFactory $temp_store_factory,
     ViewsBulkOperationsActionProcessorInterface $action_processor,
     ModuleHandlerInterface $module_handler,
-    RouteMatchInterface $route_match,
     InviteService $invite,
     LanguageManagerInterface $language_manager,
   ) {
     $this->tempStoreFactory = $temp_store_factory;
     $this->actionProcessor = $action_processor;
     $this->moduleHandler = $module_handler;
-    $this->routeMatch = $route_match;
     $this->invite = $invite;
     $this->languageManager = $language_manager;
   }
@@ -87,7 +78,6 @@ class SocialCoreController extends ControllerBase {
       $container->get('tempstore.private'),
       $container->get('views_bulk_operations.processor'),
       $container->get('module_handler'),
-      $container->get('current_route_match'),
       $container->get('social_core.invite'),
       $container->get('language_manager'),
     );
@@ -137,10 +127,16 @@ class SocialCoreController extends ControllerBase {
   /**
    * Generate entity add form titles.
    *
+   * @param \Drupal\Core\Routing\RouteMatchInterface $route_match
+   *   The route match of the route being titled. This is not always the
+   *   current route: a breadcrumb titles the add page while the current route
+   *   is another one, such as system.403 on the add page's access-denied
+   *   response.
+   *
    * @see \Drupal\social_core\Routing\RouteSubscriber::alterRoutes()
    */
-  public function generateAddFormTitle(): string {
-    $route_name = $this->routeMatch->getRouteName();
+  public function generateAddFormTitle(RouteMatchInterface $route_match): string {
+    $route_name = $route_match->getRouteName();
     $titles = $this->moduleHandler->invokeAll('social_core_add_form_title_override');
 
     // Set language to English.
