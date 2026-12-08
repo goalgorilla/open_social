@@ -400,11 +400,29 @@ JS
     $select2Input->setValue($value);
     $session->wait($ajaxTimeoutMs);
 
+    // Autocomplete results can carry a suffix, such as "username (123)", so
+    // fall back to the first result that contains the entry. Not selecting
+    // anything here used to go unnoticed, because Select2 4.0 selected the
+    // highlighted result when the dropdown closed on the next click.
+    $partialMatch = NULL;
     foreach ($page->findAll('css', '.select2-results__options li') as $result) {
-      if ($result->getText() === $entry) {
-        $result->click();
-        break;
+      if ($result->hasClass('select2-results__message')) {
+        continue;
       }
+
+      $resultText = trim($result->getText());
+      if ($resultText === $entry) {
+        $result->click();
+        return;
+      }
+
+      if ($partialMatch === NULL && str_contains($resultText, $entry)) {
+        $partialMatch = $result;
+      }
+    }
+
+    if ($partialMatch !== NULL) {
+      $partialMatch->click();
     }
   }
 
