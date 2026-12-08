@@ -101,7 +101,10 @@
   cursor: not-allowed;
 }
 
-.select2-container--default .select2-results__option[aria-selected=true] {
+// Chosen options get a grey background. Select2 also sets aria-selected on
+// the highlighted option, so leave that one out to keep its highlight colour.
+.select2-container--default .select2-results__option[aria-selected=true]:not(.select2-results__option--highlighted),
+.select2-container--default .select2-results__option--selected:not(.select2-results__option--highlighted) {
   background-color: $gray-lighter;
 }
 
