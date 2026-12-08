@@ -11,6 +11,8 @@ use Drupal\social_analytics\AnalyticsSettingsEdaHandler;
 use Drupal\social_analytics\Form\SocialAnalyticsSettingsForm;
 use Drupal\social_eda\DispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Session\Session;
+use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 
 /**
  * Tests individual metrics platform settings for site managers.
@@ -59,6 +61,8 @@ final class SocialAnalyticsSettingsFormTest extends KernelTestBase {
     $this->installConfig(['social_analytics']);
 
     $request = Request::create('/admin/config/opensocial/analytics');
+    // KernelTestBase::tearDown() reads the session of the current request.
+    $request->setSession(new Session(new MockArraySessionStorage()));
     $this->container->get('request_stack')->push($request);
   }
 

@@ -52,6 +52,9 @@ class UserSegmentExportTest extends KernelTestBase {
     'field',
     'node',
     'user_segments',
+    // The export action extends a Views Bulk Operations base class.
+    'views',
+    'views_bulk_operations',
     'social_user_export',
     'hux',
   ];
@@ -217,7 +220,7 @@ class UserSegmentExportTest extends KernelTestBase {
    *   - segment_status: TRUE for enabled, FALSE for disabled
    *   - expected_has_operation: TRUE if export_csv should be in operations
    */
-  public function providerEntityOperationAccess(): array {
+  public static function providerEntityOperationAccess(): array {
     return [
       'user with permission, enabled segment' => [
         ['administer user_segment'],
@@ -251,7 +254,7 @@ class UserSegmentExportTest extends KernelTestBase {
    *   - segment_status: TRUE for enabled, FALSE for disabled
    *   - expected_access_allowed: TRUE if access should be allowed
    */
-  public function providerRouteAccess(): array {
+  public static function providerRouteAccess(): array {
     return [
       'user with permission, enabled segment' => [
         ['administer user_segment'],
@@ -286,7 +289,7 @@ class UserSegmentExportTest extends KernelTestBase {
    *   - is_file_owner: TRUE if current user is a file owner, FALSE otherwise
    *   - expected_allowed: TRUE if access should be allowed, FALSE if denied
    */
-  public function providerFileDownloadAccess(): array {
+  public static function providerFileDownloadAccess(): array {
     return [
       'user with permission (also owner)' => [
         ['administer user_segment'],

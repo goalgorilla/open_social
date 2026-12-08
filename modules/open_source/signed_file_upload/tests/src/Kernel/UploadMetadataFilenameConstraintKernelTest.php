@@ -53,7 +53,7 @@ final class UploadMetadataFilenameConstraintKernelTest extends SignedFileUploadW
    *
    * Validation uses the suffix after the last "." (case-insensitive).
    */
-  public function provideSuggestedFilenamesForImageField(): \Generator {
+  public static function provideSuggestedFilenamesForImageField(): \Generator {
     yield 'allowed jpg' => ['vacation.jpg', TRUE];
     yield 'allowed uppercase extension' => ['photo.JPEG', TRUE];
     yield 'disallowed pdf on image field' => ['document.pdf', FALSE];

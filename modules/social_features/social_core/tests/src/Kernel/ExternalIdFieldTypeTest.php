@@ -521,7 +521,7 @@ class ExternalIdFieldTypeTest extends KernelTestBase {
    * @return array[]
    *   Data provider array.
    */
-  public function provideTestExternalIdentifierUniqueExternalIdConstraintData() {
+  public static function provideTestExternalIdentifierUniqueExternalIdConstraintData() {
     return [
 
       // Scenario 1:

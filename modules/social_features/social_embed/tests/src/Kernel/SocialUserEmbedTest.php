@@ -26,6 +26,7 @@ class SocialUserEmbedTest extends KernelTestBase {
   protected static $modules = [
     'system',
     'user',
+    'filter',
     'role_delegation',
     'profile',
     'embed',

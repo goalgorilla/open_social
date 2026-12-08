@@ -503,7 +503,7 @@ class UpdateTopicMutationTest extends SocialTopicGraphQLKernelTestBase {
    * @return array
    *   Array of visibility values to test.
    */
-  public function provideVisibilities(): array {
+  public static function provideVisibilities(): array {
     return [
       'PUBLIC' => ['PUBLIC'],
       'COMMUNITY' => ['COMMUNITY'],

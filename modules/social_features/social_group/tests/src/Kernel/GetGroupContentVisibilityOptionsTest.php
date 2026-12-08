@@ -74,7 +74,7 @@ class GetGroupContentVisibilityOptionsTest extends KernelTestBase {
    * @return \Generator<string, array{list<list<string>>, array{public: bool, community: bool, group: bool}}>
    *   The test data.
    */
-  public function provideVisibilityTestCases() : \Generator {
+  public static function provideVisibilityTestCases() : \Generator {
     yield "single group matches itself" => [
       [
         ['public', 'group'],
@@ -143,7 +143,7 @@ class GetGroupContentVisibilityOptionsTest extends KernelTestBase {
    * @return \Generator<string, array{list<list<string>>, string, bool}>
    *   The test cases.
    */
-  public function provideContentVisibilityTestCases() : \Generator {
+  public static function provideContentVisibilityTestCases() : \Generator {
     yield "visibility is allowed in single group" => [
       [
         ['public', 'group'],

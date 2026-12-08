@@ -937,7 +937,7 @@ class ProfileUserSegmentRuleTest extends KernelTestBase {
    * @return array
    *   List of rules with expected results.
    */
-  public function roleRulesProvider(): array {
+  public static function roleRulesProvider(): array {
     return [
       'R1' => [
         'rule' => 'R1',
@@ -988,286 +988,286 @@ class ProfileUserSegmentRuleTest extends KernelTestBase {
    * @return array[]
    *   List of rule conjunctions with expected results.
    */
-  public function roleRuleConjunctionsProvider(): array {
+  public static function roleRuleConjunctionsProvider(): array {
     return [
       'R1 AND R2' => [
         'rules' => ['R1', 'R2'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['B', 'D'],
       ],
       'R1 OR R2' => [
         'rules' => ['R1', 'R2'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['B', 'D'],
       ],
       'R1 AND R3' => [
         'rules' => ['R1', 'R3'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['B', 'D'],
       ],
       'R1 OR R3' => [
         'rules' => ['R1', 'R3'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['B', 'C', 'D'],
       ],
       'R1 AND R4' => [
         'rules' => ['R1', 'R4'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['D'],
       ],
       'R1 OR R4' => [
         'rules' => ['R1', 'R4'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['B', 'D'],
       ],
       'R1 AND R5' => [
         'rules' => ['R1', 'R5'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => [],
       ],
       'R1 OR R5' => [
         'rules' => ['R1', 'R5'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C', 'D'],
       ],
       'R1 AND R6' => [
         'rules' => ['R1', 'R6'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => [],
       ],
       'R1 OR R6' => [
         'rules' => ['R1', 'R6'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C', 'D'],
       ],
       'R1 AND R7' => [
         'rules' => ['R1', 'R7'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => [],
       ],
       'R1 OR R7' => [
         'rules' => ['R1', 'R7'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'D'],
       ],
       'R1 AND R8' => [
         'rules' => ['R1', 'R8'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['B'],
       ],
       'R1 OR R8' => [
         'rules' => ['R1', 'R8'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C', 'D'],
       ],
       'R2 AND R3' => [
         'rules' => ['R2', 'R3'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['B', 'D'],
       ],
       'R2 OR R3' => [
         'rules' => ['R2', 'R3'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['B', 'C', 'D'],
       ],
       'R2 AND R4' => [
         'rules' => ['R2', 'R4'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['D'],
       ],
       'R2 OR R4' => [
         'rules' => ['R2', 'R4'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['B', 'D'],
       ],
       'R2 AND R5' => [
         'rules' => ['R2', 'R5'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => [],
       ],
       'R2 OR R5' => [
         'rules' => ['R2', 'R5'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C', 'D'],
       ],
       'R2 AND R6' => [
         'rules' => ['R2', 'R6'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => [],
       ],
       'R2 OR R6' => [
         'rules' => ['R2', 'R6'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C', 'D'],
       ],
       'R2 AND R7' => [
         'rules' => ['R2', 'R7'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => [],
       ],
       'R2 OR R7' => [
         'rules' => ['R2', 'R7'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'D'],
       ],
       'R2 AND R8' => [
         'rules' => ['R2', 'R8'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['B'],
       ],
       'R2 OR R8' => [
         'rules' => ['R2', 'R8'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C', 'D'],
       ],
       'R3 AND R4' => [
         'rules' => ['R3', 'R4'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['D'],
       ],
       'R3 OR R4' => [
         'rules' => ['R3', 'R4'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['B', 'C', 'D'],
       ],
       'R3 AND R5' => [
         'rules' => ['R3', 'R5'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['C'],
       ],
       'R3 OR R5' => [
         'rules' => ['R3', 'R5'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C', 'D'],
       ],
       'R3 AND R6' => [
         'rules' => ['R3', 'R6'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['C'],
       ],
       'R3 OR R6' => [
         'rules' => ['R3', 'R6'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C', 'D'],
       ],
       'R3 AND R7' => [
         'rules' => ['R3', 'R7'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => [],
       ],
       'R3 OR R7' => [
         'rules' => ['R3', 'R7'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C', 'D'],
       ],
       'R3 AND R8' => [
         'rules' => ['R3', 'R8'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['B', 'C'],
       ],
       'R3 OR R8' => [
         'rules' => ['R3', 'R8'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C', 'D'],
       ],
       'R4 AND R5' => [
         'rules' => ['R4', 'R5'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => [],
       ],
       'R4 OR R5' => [
         'rules' => ['R4', 'R5'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'C', 'D'],
       ],
       'R4 AND R6' => [
         'rules' => ['R4', 'R6'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => [],
       ],
       'R4 OR R6' => [
         'rules' => ['R4', 'R6'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'C', 'D'],
       ],
       'R4 AND R7' => [
         'rules' => ['R4', 'R7'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => [],
       ],
       'R4 OR R7' => [
         'rules' => ['R4', 'R7'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'D'],
       ],
       'R4 AND R8' => [
         'rules' => ['R4', 'R8'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => [],
       ],
       'R4 OR R8' => [
         'rules' => ['R4', 'R8'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C', 'D'],
       ],
       'R5 AND R6' => [
         'rules' => ['R5', 'R6'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['A', 'C'],
       ],
       'R5 OR R6' => [
         'rules' => ['R5', 'R6'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'C'],
       ],
       'R5 AND R7' => [
         'rules' => ['R5', 'R7'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['A'],
       ],
       'R5 OR R7' => [
         'rules' => ['R5', 'R7'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'C'],
       ],
       'R5 AND R8' => [
         'rules' => ['R5', 'R8'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['A', 'C'],
       ],
       'R5 OR R8' => [
         'rules' => ['R5', 'R8'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C'],
       ],
       'R6 AND R7' => [
         'rules' => ['R6', 'R7'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['A'],
       ],
       'R6 OR R7' => [
         'rules' => ['R6', 'R7'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'C'],
       ],
       'R6 AND R8' => [
         'rules' => ['R6', 'R8'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['A', 'C'],
       ],
       'R6 OR R8' => [
         'rules' => ['R6', 'R8'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C'],
       ],
       'R7 AND R8' => [
         'rules' => ['R7', 'R8'],
-        'conjunction' => 'AND',
+        'rules_conjunction' => 'AND',
         'expected' => ['A'],
       ],
       'R7 OR R8' => [
         'rules' => ['R7', 'R8'],
-        'conjunction' => 'OR',
+        'rules_conjunction' => 'OR',
         'expected' => ['A', 'B', 'C'],
       ],
     ];

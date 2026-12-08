@@ -18,6 +18,8 @@ use Drupal\Tests\user\Traits\UserCreationTrait;
 use Drupal\user\Entity\Role;
 use Drupal\user\UserInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Session\Session;
+use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 // The German aliases and prefix of the test site.
@@ -183,6 +185,8 @@ class RedirectHomepageLanguageTest extends KernelTestBase {
     }
 
     $request = Request::create($path);
+    // KernelTestBase::tearDown() reads the session of the current request.
+    $request->setSession(new Session(new MockArraySessionStorage()));
     $this->container->get('request_stack')->push($request);
     // Forget the languages that were negotiated while the test was set up, so
     // that they are negotiated for this request and this user.

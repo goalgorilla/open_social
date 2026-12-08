@@ -38,6 +38,10 @@ class PostsCountTest extends SocialGraphQLTestBase {
     $this->installEntitySchema('user');
     $this->installEntitySchema('path_alias');
 
+    // Build the router now. Deleting a post builds its URL, and building the
+    // router during the delete would create tables, which commits the
+    // delete transaction on MySQL.
+    $this->container->get('router.builder')->rebuild();
   }
 
   /**

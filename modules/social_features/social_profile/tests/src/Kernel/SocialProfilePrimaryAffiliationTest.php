@@ -408,7 +408,7 @@ class SocialProfilePrimaryAffiliationTest extends KernelTestBase {
    *   - org_name: (optional) Organization name for non-platform setup
    *   - org_function: (optional) Organization function for non-platform setup
    */
-  public function providerHelperMethods(): array {
+  public static function providerHelperMethods(): array {
     return [
       'getPrimaryAffiliationName with platform affiliation' => [
         'method' => 'getPrimaryAffiliationName',

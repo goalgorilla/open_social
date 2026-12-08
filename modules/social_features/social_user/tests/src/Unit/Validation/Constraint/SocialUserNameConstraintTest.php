@@ -18,11 +18,30 @@ class SocialUserNameConstraintTest extends UnitTestCase {
   /**
    * Test the SocialUserNameConstraint against the given asserts.
    *
+   * @param string|null $items_type
+   *   NULL for no items, 'empty' for items without a first value, or 'name'
+   *   for items holding $name.
+   * @param bool $expected_violation
+   *   Whether a username-is-email violation is expected.
+   * @param int|null $violation_count
+   *   The number of violations the email validation returns, or NULL when the
+   *   email validation must not run.
+   * @param string|null $name
+   *   The username.
+   *
    * @covers ::validate
    *
    * @dataProvider providerTestValidate
    */
-  public function testValidate($items, $expected_violation, $expected_definition_result = NULL, $name = NULL) {
+  public function testValidate(?string $items_type, bool $expected_violation, ?int $violation_count = NULL, ?string $name = NULL) {
+    // Mocks can't be built in a static data provider, so build them here.
+    $items = match ($items_type) {
+      NULL => NULL,
+      'empty' => $this->itemsMock(NULL),
+      default => $this->itemsMock($name),
+    };
+    $expected_definition_result = $violation_count === NULL ? NULL : $this->buildViolationList($violation_count);
+
     // Mock our typed data interface.
     $manager = $this->createMock('Drupal\Core\TypedData\TypedDataManagerInterface');
     $definition = $this->createMock('Drupal\Core\TypedData\TypedDataInterface');
@@ -81,22 +100,14 @@ class SocialUserNameConstraintTest extends UnitTestCase {
   /**
    * Data provider for ::testValidate().
    */
-  public function providerTestValidate() {
+  public static function providerTestValidate(): array {
     $cases = [];
 
     // Case 1: Validation context should not be touched if no items are passed.
     $cases[] = [NULL, FALSE];
 
     // Case 2: Empty user should be ignored.
-    $field_definition = $this->createMock('Drupal\Core\Field\FieldDefinitionInterface');
-    $items = $this->createMock('Drupal\Core\Field\FieldItemListInterface');
-    $items->expects($this->any())
-      ->method('getFieldDefinition')
-      ->willReturn($field_definition);
-    $items->expects($this->any())
-      ->method('first')
-      ->willReturn(NULL);
-    $cases[] = [$items, FALSE];
+    $cases[] = ['empty', FALSE];
 
     // Correct email cases.
     // See https://en.wikipedia.org/wiki/Email_address.
@@ -114,12 +125,7 @@ class SocialUserNameConstraintTest extends UnitTestCase {
     ];
 
     foreach ($invalid_names as $name) {
-      $cases[] = [
-        $this->itemsMock($name),
-        TRUE,
-        $this->buildViolationList(0),
-        $name,
-      ];
+      $cases[] = ['name', TRUE, 0, $name];
     }
     // These names are valid names, but are validated as incorrect.
     // Because we use the same validation for the Emails it will not
@@ -129,12 +135,7 @@ class SocialUserNameConstraintTest extends UnitTestCase {
     ];
     $email_violations = 1;
     foreach ($valid_names_but_valid_emails as $name) {
-      $cases[] = [
-        $this->itemsMock($name),
-        FALSE,
-        $this->buildViolationList($email_violations),
-        $name,
-      ];
+      $cases[] = ['name', FALSE, $email_violations, $name];
       $email_violations++;
     }
 
@@ -153,12 +154,7 @@ class SocialUserNameConstraintTest extends UnitTestCase {
     ];
     $email_violations = 3;
     foreach ($valid_names as $name) {
-      $cases[] = [
-        $this->itemsMock($name),
-        FALSE,
-        $this->buildViolationList($email_violations),
-        $name,
-      ];
+      $cases[] = ['name', FALSE, $email_violations, $name];
       $email_violations++;
     }
 
@@ -169,10 +165,13 @@ class SocialUserNameConstraintTest extends UnitTestCase {
    * {@inheritdoc}
    */
   protected function itemsMock($name) {
-    $name_field = $this->createMock('Drupal\Core\Field\FieldItemInterface');
-    $name_field->expects($this->any())
-      ->method('__get')
-      ->willReturn($name);
+    $name_field = NULL;
+    if ($name !== NULL) {
+      $name_field = $this->createMock('Drupal\Core\Field\FieldItemInterface');
+      $name_field->expects($this->any())
+        ->method('__get')
+        ->willReturn($name);
+    }
 
     $field_definition = $this->createMock('Drupal\Core\Field\FieldDefinitionInterface');
     $items = $this->createMock('Drupal\Core\Field\FieldItemListInterface');

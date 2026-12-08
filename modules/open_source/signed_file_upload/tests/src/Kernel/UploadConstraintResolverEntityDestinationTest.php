@@ -76,7 +76,7 @@ class UploadConstraintResolverEntityDestinationTest extends SignedFileUploadTest
   /**
    * File size test cases for the field constraint resolver.
    */
-  public function provideFilesizeConstraints() : \Generator {
+  public static function provideFilesizeConstraints() : \Generator {
     yield '1 kB' => ['1 kB', 1024];
 
     yield '2 MB' => ['2 MB', 2097152];
@@ -109,7 +109,7 @@ class UploadConstraintResolverEntityDestinationTest extends SignedFileUploadTest
   /**
    * File size test cases for the field constraint resolver.
    */
-  public function provideExtensionConstraints() : \Generator {
+  public static function provideExtensionConstraints() : \Generator {
     yield 'defaults to txt' => [NULL, ['txt']];
 
     yield "parses 'png gif jpg jpeg webp'" => ['png gif jpg jpeg webp', ['png', 'gif', 'jpg', 'jpeg', 'webp']];

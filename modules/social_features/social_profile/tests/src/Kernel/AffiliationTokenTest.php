@@ -100,6 +100,10 @@ class AffiliationTokenTest extends KernelTestBase {
   protected function setUp(): void {
     parent::setUp();
 
+    // Installing the theme below rebuilds the module list, which only finds
+    // modules inside the active install profile's directory, such as this one.
+    $this->setInstallProfile('social');
+
     $this->installEntitySchema('user');
     $this->installEntitySchema('file');
     $this->installEntitySchema('profile');
